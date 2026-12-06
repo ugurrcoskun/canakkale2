@@ -1,26 +1,7 @@
 {
-  "haftaici": [
-    {
-      "label": "HAFTA İÇİ SEFER SAATLERİ",
-      "url": "https://ulasim.canakkale.bel.tr/wp-content/uploads/2018/02/3-ARALIK-7.pdf"
-    }
-  ],
-  "haftasonu": [
-    {
-      "label": "HAFTA SONU SEFER SAATLERİ",
-      "url": "https://ulasim.canakkale.bel.tr/wp-content/uploads/2018/02/28-KASIM-7.pdf"
-    }
-  ],
+  "haftaici": [],
+  "haftasonu": [],
   "arefe": [],
   "bayram": [],
-  "diger": [
-    {
-      "label": "Ç4 HATTI CUMA GÜNÜ SEFER SAATLERİ",
-      "url": "https://ulasim.canakkale.bel.tr/wp-content/uploads/2018/02/C4-HATTI-CUMA-SEFERLERI.pdf"
-    },
-    {
-      "label": "KEPEZ HATTI CUMA GÜNÜ SEFER SAATLERİ",
-      "url": "https://ulasim.canakkale.bel.tr/wp-content/uploads/2018/02/CUMA-SAATLERI-1.pdf"
-    }
-  ]
+  "diger": []
 }
