@@ -364,15 +364,6 @@
       cursor: pointer;
     }
 
-    .walk-notice {
-      padding: 8px 10px;
-      border: 2px solid #111;
-      border-radius: 7px;
-      background: #e6f9ec;
-      font-weight: bold;
-      font-size: 0.86rem;
-    }
-
     .route-options {
       list-style: none;
       margin: 0;
@@ -407,6 +398,10 @@
       gap: 5px;
     }
 
+    .route-option-select:focus-visible {
+      outline-offset: -3px;
+    }
+
     .route-option-top {
       display: flex;
       flex-wrap: wrap;
@@ -418,17 +413,6 @@
       font-weight: bold;
     }
 
-    .route-kind-tag {
-      padding: 2px 6px;
-      border: 1.5px solid #111;
-      border-radius: 4px;
-      font: bold 0.75rem monospace;
-      background: #eaeaea;
-    }
-
-    .route-kind-tag.is-direct { background: #d8f5e0; }
-    .route-kind-tag.is-transfer { background: #fff0c2; }
-
     .route-total-time {
       margin-inline-start: auto;
       padding: 2px 7px;
@@ -439,16 +423,11 @@
     }
 
     .route-option-stops {
-      font-weight: bold;
-      font-size: 0.88rem;
-    }
-
-    .route-option-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 10px;
-      font-size: 0.8rem;
-      color: #333;
+      gap: 4px 14px;
+      font-size: 0.88rem;
+      line-height: 1.4;
     }
 
     .live-pill {
@@ -460,57 +439,24 @@
       font-weight: bold;
     }
 
-    .journey-steps {
-      border-top: 2px solid #111;
-      padding: 8px 10px 10px;
-      background: #eef1ff;
-      display: grid;
-      gap: 6px;
-    }
-
-    .journey-step {
-      padding: 7px 9px;
-      border: 1.5px solid #111;
-      border-radius: 6px;
-      background: #fff;
-      display: grid;
-      gap: 3px;
+    .route-option-footer {
+      border-top: 1px solid #111;
+      padding: 0 11px;
       font-size: 0.84rem;
     }
 
-    .journey-step-head {
+    .route-option-footer p {
+      margin: 8px 0 0;
+    }
+
+    .route-stop-actions {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-weight: bold;
+      gap: 4px 14px;
     }
 
-    .journey-sub {
-      color: #333;
-    }
-
-    .journey-mid-stops summary {
-      cursor: pointer;
-      font-weight: bold;
-      padding: 2px 0;
-    }
-
-    .journey-mid-stops ol {
-      margin: 4px 0 2px;
-      padding-left: 20px;
-      max-height: 130px;
-      overflow-y: auto;
-    }
-
-    .journey-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 2px;
-    }
-
-    .journey-links button {
+    .route-stop-actions button {
+      min-height: 40px;
       border: 0;
       padding: 0;
       background: transparent;
@@ -1258,7 +1204,6 @@
         </div>
 
         <p id="routes-status" class="stop-status" role="status" hidden></p>
-        <div id="walk-notice" class="walk-notice" hidden></div>
         <ol id="route-options" class="route-options" aria-label="Önerilen rotalar"></ol>
 
         <div class="stop-map-box" id="planner-map-panel">
