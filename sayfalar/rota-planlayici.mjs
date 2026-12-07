@@ -157,18 +157,25 @@ function fallbackTerminalDeparture(route, direction, clock) {
   return null;
 }
 
-function buildLeg(routes, stops, slug, direction, boardIndex, alightIndex, clock) {
+function buildLeg(routes, stops, slug, direction, boardIndex, alightIndex, clock, minWalkMinutes = 0) {
   const route = routes[slug];
   const boardStop = direction.stops[boardIndex];
   const alightStop = direction.stops[alightIndex];
   const intermediateStops = direction.stops.slice(boardIndex + 1, alightIndex);
   const shape = sliceDirectionShape(direction, boardIndex, alightIndex);
   const rideMinutes = estimateLegRideMinutes(route, direction, boardIndex, alightIndex, shape, clock);
-  const departures = nextLegDepartures(routes, stops, slug, direction.id, boardStop.id, clock, 3);
+  const departures = nextLegDepartures(routes, stops, slug, direction.id, boardStop.id, clock, 8);
   const activeToday = routeRunsToday(route, clock.weekday);
-  const terminalDeparture = !departures.length && activeToday
+  const minRemaining = Math.max(0, minWalkMinutes - 2);
+  const nextDeparture = departures.find(dep => dep.remaining >= minRemaining) || departures[0] || null;
+  const terminalDeparture = !nextDeparture && activeToday
     ? fallbackTerminalDeparture(route, direction, clock)
     : null;
+  const waitMinutes = nextDeparture
+    ? nextDeparture.remaining
+    : terminalDeparture
+      ? terminalDeparture.remaining
+      : null;
 
   return {
     slug,
@@ -186,9 +193,22 @@ function buildLeg(routes, stops, slug, direction, boardIndex, alightIndex, clock
     shape,
     rideMinutes,
     departures,
+    nextDeparture,
     terminalDeparture,
+    waitMinutes,
     activeToday,
   };
+}
+
+export function compareRouteOptionsByTime(a, b, liveWaitA = null, liveWaitB = null) {
+  const waitA = liveWaitA ?? a.waitMinutes;
+  const waitB = liveWaitB ?? b.waitMinutes;
+  const hasA = waitA != null && a.legs.every(leg => leg.activeToday);
+  const hasB = waitB != null && b.legs.every(leg => leg.activeToday);
+  if (hasA !== hasB) return hasA ? -1 : 1;
+  if (hasA && hasB && waitA !== waitB) return waitA - waitB;
+  if (a.totalMinutes !== b.totalMinutes) return a.totalMinutes - b.totalMinutes;
+  return a.score - b.score;
 }
 
 export function groupSearchablePlaces(stops) {
@@ -304,9 +324,9 @@ export function planTransitRoutes(routes, stops, originPoint, destPoint, clock =
       }
 
       if (!bestForDir) continue;
-      const leg = buildLeg(routes, stops, slug, direction, bestForDir.bIdx, bestForDir.aIdx, clock);
       const originWalkMin = walkMinutes(bestForDir.wOrigin);
       const destWalkMin = walkMinutes(bestForDir.wDest);
+      const leg = buildLeg(routes, stops, slug, direction, bestForDir.bIdx, bestForDir.aIdx, clock, originWalkMin);
       const totalWalkMeters = Math.round(bestForDir.wOrigin + bestForDir.wDest);
       const totalMinutes = originWalkMin + leg.rideMinutes + destWalkMin;
       const noServicePenalty = leg.activeToday ? (leg.departures.length ? 0 : 1.5) : 45;
@@ -324,20 +344,23 @@ export function planTransitRoutes(routes, stops, originPoint, destPoint, clock =
         destWalkMinutes: destWalkMin,
         totalWalkMeters,
         totalMinutes,
+        waitMinutes: leg.waitMinutes,
         score,
       };
       const existing = directBySlug.get(slug);
-      if (!existing || option.score < existing.score) {
+      if (!existing || compareRouteOptionsByTime(option, existing) < 0) {
         directBySlug.set(slug, option);
       }
     }
   }
 
-  const directOptions = [...directBySlug.values()].sort((a, b) => a.score - b.score);
+  const directOptions = [...directBySlug.values()].sort((a, b) => compareRouteOptionsByTime(a, b));
 
-  // 2) 1-Transfer options
+  // 2) 1-Transfer options (never transfer off/onto a line that already goes direct with a short walk)
   const goodDirectSlugs = new Set(
-    directOptions.filter(opt => opt.totalWalkMeters <= 650).map(opt => opt.legs[0].slug)
+    directOptions
+      .filter(opt => opt.totalWalkMeters <= 550)
+      .map(opt => opt.legs[0].slug)
   );
 
   // Precompute Leg 1 reachability from originCandidates
@@ -430,13 +453,18 @@ export function planTransitRoutes(routes, stops, originPoint, destPoint, clock =
     .slice(0, 4);
 
   const transferOptions = topTransferCandidates.map(({ state1, mid1Idx, state2, transferGap }) => {
-    const leg1 = buildLeg(routes, stops, state1.slug, state1.direction, state1.boardIndex, mid1Idx, clock);
-    const leg2 = buildLeg(routes, stops, state2.slug, state2.direction, state2.boardIndex, state2.alightIndex, clock);
     const originWalkMin = walkMinutes(state1.originWalk);
     const transferWalkMin = walkMinutes(transferGap);
     const destWalkMin = walkMinutes(state2.destWalk);
+    const leg1 = buildLeg(routes, stops, state1.slug, state1.direction, state1.boardIndex, mid1Idx, clock, originWalkMin);
+    const leg2ClockOffset = (leg1.waitMinutes ?? originWalkMin) + leg1.rideMinutes + transferWalkMin;
+    const leg2Clock = {
+      weekday: (clock.weekday - 1 + Math.floor((clock.minute + leg2ClockOffset) / 1440)) % 7 + 1,
+      minute: (clock.minute + leg2ClockOffset) % 1440,
+    };
+    const leg2 = buildLeg(routes, stops, state2.slug, state2.direction, state2.boardIndex, state2.alightIndex, leg2Clock, 0);
     const totalWalkMeters = Math.round(state1.originWalk + transferGap + state2.destWalk);
-    const waitBuffer = 5;
+    const waitBuffer = leg2.waitMinutes != null && leg2.waitMinutes <= 60 ? leg2.waitMinutes : 5;
     const totalMinutes = originWalkMin + leg1.rideMinutes + transferWalkMin + waitBuffer + leg2.rideMinutes + destWalkMin;
     const noServicePenalty = (leg1.activeToday ? 0 : 35) + (leg2.activeToday ? 0 : 35);
     const score = (originWalkMin + transferWalkMin + destWalkMin) * 1.9
@@ -454,29 +482,23 @@ export function planTransitRoutes(routes, stops, originPoint, destPoint, clock =
       destWalkMinutes: destWalkMin,
       totalWalkMeters,
       totalMinutes,
+      waitMinutes: leg1.waitMinutes,
       score,
     };
   });
 
-  // Combine direct + helpful 1-transfer options; direct low-walk buses lead when available.
-  const convenientDirectCount = directOptions.filter(opt => opt.totalWalkMeters <= 550 && opt.legs[0].activeToday).length;
-  const bestDirectScore = directOptions[0]?.score ?? Infinity;
+  // Only include transfers when direct soon-arriving low-walk buses are scarce or all direct routes require a long walk.
+  const soonDirectCount = directOptions.filter(opt =>
+    opt.totalWalkMeters <= 550 && opt.legs[0].activeToday && opt.waitMinutes != null && opt.waitMinutes <= 60
+  ).length;
+  const minDirectWalk = directOptions.reduce((min, opt) => Math.min(min, opt.totalWalkMeters), Infinity);
   const filteredTransfers = transferOptions.filter(opt =>
-    convenientDirectCount < 2
-    || opt.score <= bestDirectScore + 6
-    || opt.totalWalkMeters + 300 < directOptions[0].totalWalkMeters
+    soonDirectCount < 2 || opt.totalWalkMeters + 250 < minDirectWalk
   );
 
-  const combined = [...directOptions.slice(0, 5), ...filteredTransfers.slice(0, 3)]
-    .sort((a, b) => {
-      const aConvenientDirect = a.type === "direct" && a.totalWalkMeters <= 550 && a.legs[0].activeToday;
-      const bConvenientDirect = b.type === "direct" && b.totalWalkMeters <= 550 && b.legs[0].activeToday;
-      if (aConvenientDirect !== bConvenientDirect && a.score <= b.score + 18 && b.score <= a.score + 18) {
-        return aConvenientDirect ? -1 : 1;
-      }
-      return a.score - b.score;
-    })
-    .slice(0, 6);
+  const combined = [...directOptions, ...filteredTransfers.slice(0, 3)]
+    .sort((a, b) => compareRouteOptionsByTime(a, b))
+    .slice(0, 7);
 
   return { crowMeters, walkOnly, options: combined };
 }

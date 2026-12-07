@@ -4,7 +4,7 @@ import {
 import { distanceMeters } from "./durak-yolculuk.mjs";
 import { busIconElement, lineColor, mapBusPinElement } from "./otobus-hat-renkleri.mjs";
 import {
-  describeMapPoint, groupSearchablePlaces, planTransitRoutes, QUICK_PLACES,
+  compareRouteOptionsByTime, describeMapPoint, groupSearchablePlaces, planTransitRoutes, QUICK_PLACES,
 } from "./rota-planlayici.mjs";
 
 const DEFAULT_CENTER = [40.1467, 26.4104];
@@ -225,9 +225,50 @@ if (root) {
     return approachingVehicles(routes, stop, leg.slug, liveVehicles, istanbulClock(), allowed)[0] || null;
   }
 
+  function liveWaitForOption(option) {
+    const liveBus = liveApproachingForLeg(option.legs[0]);
+    if (!liveBus) return null;
+    return liveBus.minutes != null ? liveBus.minutes : liveBus.remainingStops * 2;
+  }
+
+  function sortCurrentOptionsByTime(preserveSelectedId = "") {
+    if (!currentPlan?.options?.length) return;
+    currentPlan.options.sort((a, b) =>
+      compareRouteOptionsByTime(a, b, liveWaitForOption(a), liveWaitForOption(b))
+    );
+    if (preserveSelectedId) {
+      const found = currentPlan.options.findIndex(opt => opt.id === preserveSelectedId);
+      selectedOptionIndex = found >= 0 ? found : 0;
+    } else {
+      selectedOptionIndex = 0;
+    }
+  }
+
+  function primaryWaitBadgeText(leg, liveBus) {
+    if (liveBus) {
+      if (liveBus.remainingStops === 0 || liveBus.minutes === 0) return "Canlı · Şimdi";
+      if (liveBus.minutes != null) return `Canlı · ≈ ${liveBus.minutes} dk`;
+      return `Canlı · ${liveBus.remainingStops} durak`;
+    }
+    if (!leg.activeToday) return "Sefer yok";
+    const next = leg.nextDeparture || leg.departures[0];
+    if (next) {
+      if (next.remaining === 0) return "Şimdi";
+      if (next.arrival >= 1440 || next.remaining >= 180) {
+        return `${next.arrival >= 1440 ? "Yarın " : ""}${timeLabel(next.arrival)}`;
+      }
+      return `${next.remaining} dk sonra`;
+    }
+    if (leg.terminalDeparture) {
+      const t = leg.terminalDeparture;
+      return `${t.minute >= 1440 ? "Yarın " : ""}${timeLabel(t.minute)}`;
+    }
+    return `≈ ${leg.rideMinutes} dk`;
+  }
+
   function departureSummaryText(leg) {
     if (!leg.activeToday) return "Bugün sefer yok";
-    const next = leg.departures[0];
+    const next = leg.nextDeparture || leg.departures[0];
     if (next) {
       const dayPrefix = next.arrival >= 1440 ? "Yarın " : "";
       const wait = next.remaining === 0 ? "Şimdi" : `${next.remaining} dk sonra`;
@@ -387,38 +428,34 @@ if (root) {
         top.append(badge);
       });
 
+      const firstLeg = option.legs[0];
+      const liveBus = liveApproachingForLeg(firstLeg);
       const kindTag = textElement(
         "span",
         option.type === "direct" ? "Direkt" : "1 Aktarma",
         `route-kind-tag ${option.type === "direct" ? "is-direct" : "is-transfer"}`,
       );
-      top.append(kindTag, textElement("span", `≈ ${option.totalMinutes} dk`, "route-total-time"));
+      const waitBadgeClass = liveBus ? "route-total-time live-pill" : "route-total-time";
+      top.append(kindTag, textElement("span", primaryWaitBadgeText(firstLeg, liveBus), waitBadgeClass));
       button.append(top);
 
       const stopSummary = option.type === "direct"
-        ? `${option.legs[0].boardStop.name} → ${option.legs[0].alightStop.name}`
-        : `${option.legs[0].boardStop.name} → ${option.legs[0].alightStop.name} → ${option.legs[1].alightStop.name}`;
+        ? `${firstLeg.boardStop.name} → ${firstLeg.alightStop.name}`
+        : `${firstLeg.boardStop.name} → ${firstLeg.alightStop.name} → ${option.legs[1].alightStop.name}`;
       button.append(textElement("div", stopSummary, "route-option-stops"));
 
       const meta = document.createElement("div");
       meta.className = "route-option-meta";
       const totalStops = option.legs.reduce((sum, leg) => sum + leg.stopCount, 0);
-      meta.append(
-        textElement("span", `${distanceText(option.totalWalkMeters)} yürüme`),
-        textElement("span", `${totalStops} durak`),
-      );
-
-      const firstLeg = option.legs[0];
-      const liveBus = liveApproachingForLeg(firstLeg);
-      if (liveBus) {
-        const liveText = liveBus.remainingStops === 0
-          ? `${firstLeg.code} durakta`
-          : `${firstLeg.code} ${liveBus.remainingStops} durak uzakta`;
-        meta.append(textElement("span", liveText, "live-pill"));
-      } else {
-        const depText = departureSummaryText(firstLeg);
-        if (depText) meta.append(textElement("span", depText));
+      const next = firstLeg.nextDeparture || firstLeg.departures[0];
+      if (next && next.remaining < 180 && next.arrival < 1440) {
+        meta.append(textElement("span", `Durak saati ${timeLabel(next.arrival)}`));
       }
+      meta.append(
+        textElement("span", `Yolculuk ≈ ${option.totalMinutes} dk`),
+        textElement("span", `${totalStops} durak`),
+        textElement("span", `${distanceText(option.totalWalkMeters)} yürüme`),
+      );
       button.append(meta);
 
       button.addEventListener("click", () => {
@@ -446,7 +483,7 @@ if (root) {
     }
 
     currentPlan = planTransitRoutes(routes, stops, points.origin.point, points.dest.point, istanbulClock());
-    selectedOptionIndex = 0;
+    sortCurrentOptionsByTime();
     if (recordRecent && currentPlan.options.length) {
       saveRecentSearch(points.origin, points.dest);
     }
@@ -474,7 +511,9 @@ if (root) {
       const stamp = new Date(data.updatedAt).getTime();
       if (!Number.isFinite(stamp) || Date.now() - stamp > 90000) throw new Error("Eski veri");
       if (liveRequest !== controller) return;
+      const keepId = selectedOptionIndex > 0 ? currentPlan.options[selectedOptionIndex]?.id : "";
       liveVehicles = data.vehicles || {};
+      sortCurrentOptionsByTime(keepId);
       renderRouteOptions();
       drawMap(false);
     } catch {

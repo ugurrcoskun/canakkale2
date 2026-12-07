@@ -277,3 +277,27 @@ test("planTransitRoutes finds 1-transfer connection across nearby hub stops and 
   assert.equal(plan.options[0].legs[0].alightStop.id, "p:11");
   assert.equal(plan.options[0].legs[1].boardStop.id, "p:3");
 });
+
+test("planTransitRoutes orders routes chronologically by soonest catchable bus arrival", () => {
+  const expressBoard = {
+    ...board,
+    trips: [{ times: [480, 492], note: "" }], // Finished earlier today; next trip is tomorrow 08:00
+  };
+  const soonBoard = {
+    ...board,
+    trips: [{ times: [1430, 1465], note: "" }], // Arrives in 5 min (23:50), even though ride is 35 min
+  };
+  const laterBoard = {
+    ...board,
+    trips: [{ times: [1440, 1468], note: "" }], // Arrives in 15 min (00:00)
+  };
+  const network = {
+    c4: { code: "Ç4 Ekspres", url: "https://ulasim.canakkale.bel.tr/hatlar/c4", directions: [direction], boards: [expressBoard] },
+    c8: { code: "Ç8", url: "https://ulasim.canakkale.bel.tr/hatlar/c8", directions: [direction], boards: [soonBoard] },
+    c1: { code: "Ç1", url: "https://ulasim.canakkale.bel.tr/hatlar/c1", directions: [direction], boards: [laterBoard] },
+  };
+  const index = indexStops(network);
+  const plan = planTransitRoutes(network, index, [40, 26], [40.03, 26], { weekday: 1, minute: 1425 });
+  assert.deepEqual(plan.options.map(opt => opt.legs[0].code), ["Ç8", "Ç1", "Ç4 Ekspres"]);
+  assert.deepEqual(plan.options.map(opt => opt.waitMinutes), [5, 15, 495]);
+});
