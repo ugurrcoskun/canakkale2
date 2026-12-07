@@ -1,170 +1,435 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Otobüs Saatleri — Çanakkale</title>
-  <link rel="stylesheet" href="gunluk.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: rgba(122, 89, 89, 0.633);
+      font-family: monospace;
+      margin: 0;
+      padding: 0;
+      color: black;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      max-width: 768px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Geri Dön Butonu */
+    .back-btn {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 1.05em;
+      font-weight: bold;
+      color: black;
+      text-decoration: none;
+      background-color: #f0f0f0;
+      border: 2px solid black;
+      border-radius: 6px;
+      padding: 8px 16px;
+      box-shadow: 2px 2px 0px black;
+      margin-bottom: 18px;
+      transition: all 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #8d9cf4;
+      transform: translate(-1px, -1px);
+    }
+
+    /* Ana Kutu (Retro Brutalist) */
+    .box-container {
+      border: 7px solid black;
+      background-color: #d3d3d3;
+      padding: 24px;
+      margin: 0 auto 30px auto;
+      border-radius: 12px;
+    }
+
+    .box-header {
+      margin-top: 0;
+      margin-bottom: 20px;
+      background-color: #8d9cf4;
+      color: black;
+      padding: 12px;
+      text-align: center;
+      border: 4px solid black;
+      font-size: 1.4em;
+      border-radius: 8px;
+    }
+
+    /* Tab Butonları */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      min-width: 100px;
+      font-family: monospace;
+      font-size: 1.05em;
+      font-weight: bold;
+      padding: 10px 16px;
+      border: 3px solid black;
+      border-radius: 8px;
+      background-color: #f0f0f0;
+      color: black;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 2px 2px 0px black;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: #e0e0e0;
+      transform: translate(-1px, -1px);
+    }
+
+    .tab-btn.active {
+      background-color: #8d9cf4;
+      color: black;
+    }
+
+    /* PDF Listesi */
+    .pdf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+      min-height: 40px;
+    }
+
+    .pdf-item {
+      font-family: monospace;
+      font-size: 1.05em;
+      font-weight: bold;
+      background-color: #f8f8f8;
+      border: 3px solid black;
+      border-radius: 8px;
+      padding: 10px 16px;
+      color: black;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 2px 2px 0px black;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+    }
+
+    .pdf-item:hover {
+      background-color: #e8e8e8;
+      transform: translate(-1px, -1px);
+    }
+
+    .pdf-item.active {
+      background-color: #8d9cf4;
+      color: black;
+    }
+
+    .bos-mesaj {
+      font-family: monospace;
+      font-size: 1.05em;
+      color: #333;
+      text-align: center;
+      padding: 16px;
+      font-weight: bold;
+    }
+
+    /* PDF Görüntüleyici Kutusu */
+    .pdf-viewer-wrap {
+      position: relative;
+      width: 100%;
+      border: 4px solid black;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      margin-bottom: 18px;
+      box-shadow: 3px 3px 0px black;
+    }
+
+    .iframe-placeholder {
+      width: 100%;
+      height: 75vh;
+      min-height: 550px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      font-size: 1.1em;
+      font-family: monospace;
+      font-weight: bold;
+      text-align: center;
+      padding: 20px;
+      background-color: #f0f0f0;
+    }
+
+    .iframe-placeholder a {
+      color: inherit;
+    }
+
+    /* Alt Butonlar */
+    .action-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .action-btn {
+      flex: 1 1 180px;
+      font-family: monospace;
+      font-size: 1.1em;
+      font-weight: bold;
+      padding: 12px 18px;
+      border: 3px solid black;
+      border-radius: 8px;
+      background-color: #8d9cf4;
+      color: black;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px black;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .action-btn:hover:not(.disabled) {
+      background-color: #7b8ae0;
+      transform: translate(-1px, -1px);
+    }
+
+    .action-btn.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      cursor: not-allowed;
+      background-color: #ccc;
+      box-shadow: none;
+    }
+
+    /* Mobil Uyumluluk */
+    @media (max-width: 600px) {
+      .container {
+        padding: 12px 8px;
+      }
+
+      .box-container {
+        border-width: 5px;
+        border-radius: 10px;
+        padding: 16px 12px;
+      }
+
+      .box-header {
+        font-size: 1.2em;
+        padding: 10px;
+        border-width: 3px;
+        margin-bottom: 14px;
+      }
+
+      .tab-btn {
+        font-size: 0.95em;
+        padding: 8px 10px;
+        border-width: 2px;
+        min-width: 80px;
+      }
+
+      .pdf-item {
+        font-size: 0.95em;
+        padding: 8px 12px;
+        border-width: 2px;
+      }
+
+      .iframe-placeholder {
+        height: 65vh;
+        min-height: 320px;
+      }
+
+      .action-btn {
+        font-size: 1em;
+        padding: 10px 14px;
+        flex: 1 1 100%;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <main class="page">
-    <nav class="page-nav" aria-label="Gezinme">
-      <a href="canakkale.html" class="back-link"><span aria-hidden="true">←</span> Çanakkale</a>
-      <a class="source-link" href="https://ulasim.canakkale.bel.tr/hatlar" target="_blank" rel="noopener noreferrer">Belediye hat listesi ↗</a>
-    </nav>
+  <div class="container">
+    <a href="canakkale.html" class="back-btn">‹ Geri</a>
 
-    <section class="panel" aria-labelledby="page-title">
-      <header class="page-heading">
-        <h1 id="page-title">Otobüs Saatleri</h1>
-        <p>Sefer saatleri ve duraklar için belediyenin hat sayfasını açın.</p>
-      </header>
+    <div class="box-container">
+      <h3 class="box-header">Otobüs Saatleri</h3>
 
-      <div class="panel-body">
-        <div class="bus-controls" id="bus-controls" hidden>
-          <label class="field" for="route-search">Hat veya durak ara
-            <input id="route-search" type="search" placeholder="Örn. Ç11K, İskele, Otogar" autocomplete="off" enterkeyhint="search">
-          </label>
+      <!-- Tab Butonları (JS ile dinamik doldurulur) -->
+      <div class="tab-bar" id="tab-bar"></div>
 
-          <div class="filters" role="group" aria-label="Sefer günü">
-            <button class="control" type="button" data-day="" aria-pressed="true">Tümü</button>
-            <button class="control" type="button" data-day="haftaici" aria-pressed="false">Hafta içi</button>
-            <button class="control" type="button" data-day="haftasonu" aria-pressed="false">Hafta sonu</button>
-          </div>
-        </div>
-
-        <p class="status" id="route-status" role="status">Hatlar yükleniyor…</p>
-        <ul class="route-list" id="route-list" aria-label="Otobüs hatları"></ul>
-        <ul id="legacy-schedules" aria-label="Arşiv PDF çizelgeleri" hidden></ul>
-        <noscript><p class="notice">Sefer saatlerini belediyenin hat listesinden açabilirsiniz.</p></noscript>
-
-        <footer class="source-links">
-          <a class="source-link" href="https://m.kentkart.com/" target="_blank" rel="noopener noreferrer">Otobüsüm nerede? ↗</a>
-        </footer>
+      <div class="pdf-list">
+        <select class="pdf-item active" id="schedule-select" aria-label="Otobüs hattı" hidden></select>
+        <div class="bos-mesaj" id="schedule-status" role="status">Yükleniyor...</div>
       </div>
-    </section>
-  </main>
 
-  <template id="route-template">
-    <li>
-      <a class="route" target="_blank" rel="noopener noreferrer">
-        <span class="route-code"></span>
-        <span>
-          <span class="route-name"></span>
-          <span class="route-stops"></span>
-          <span class="route-days"></span>
-        </span>
-        <span class="route-arrow" aria-hidden="true">↗</span>
-      </a>
-    </li>
-  </template>
+      <!-- PDF Görüntüleyici -->
+      <div class="pdf-viewer-wrap">
+        <div class="iframe-placeholder" id="iframe-placeholder">
+          Çizelgeyi açmak için yukarıdan bir hat seçin.
+        </div>
+      </div>
+
+      <!-- Alt Butonlar -->
+      <div class="action-bar">
+        <a id="btn-pdf" class="action-btn disabled" target="_blank" rel="noopener noreferrer">PDF Aç</a>
+        <a id="btn-yeni-sekme" class="action-btn disabled" target="_blank" rel="noopener noreferrer">Yeni Sekmede Aç</a>
+        <a id="btn-belediye" class="action-btn" href="https://ulasim.canakkale.bel.tr/hatlar"
+          target="_blank" rel="noopener noreferrer">Belediye Sitesine Git</a>
+      </div>
+    </div>
+  </div>
 
   <script>
-    const search = document.getElementById("route-search");
-    const status = document.getElementById("route-status");
-    const list = document.getElementById("route-list");
-    const template = document.getElementById("route-template");
-    const filters = [...document.querySelectorAll("[data-day]")];
-    const dayLabels = { haftaici: "Hafta içi", haftasonu: "Hafta sonu" };
-    let routes = [];
-    let selectedDay = "";
+    const MUNICIPAL_ORIGIN = "https://ulasim.canakkale.bel.tr";
+    const LABELS = {
+      haftaici: "Hafta İçi",
+      haftasonu: "Hafta Sonu",
+      arefe: "Arefe",
+      bayram: "Bayram",
+      diger: "Diğer",
+    };
+    const SCHEDULE_DAYS = { haftaici: "hafta_ici", haftasonu: "hafta_sonu" };
+    const groups = Object.fromEntries(Object.keys(LABELS).map(key => [key, []]));
 
-    function searchText(text) {
-      return text.toLocaleLowerCase("tr-TR").normalize("NFD")
-        .replace(/\p{Mark}/gu, "").replaceAll("ı", "i");
-    }
+    const tabBar = document.getElementById("tab-bar");
+    const select = document.getElementById("schedule-select");
+    const status = document.getElementById("schedule-status");
+    const placeholder = document.getElementById("iframe-placeholder");
+    const pdfLink = document.getElementById("btn-pdf");
+    const detailLink = document.getElementById("btn-yeni-sekme");
+    let items = [];
 
     function municipalUrl(value) {
       if (typeof value !== "string") return null;
       try {
         const url = new URL(value);
-        return url.origin === "https://ulasim.canakkale.bel.tr" ? url : null;
-      } catch (error) {
+        return url.origin === MUNICIPAL_ORIGIN ? url : null;
+      } catch {
         return null;
       }
     }
 
-    function createRoute(route) {
-      const item = template.content.cloneNode(true);
-      item.querySelector("a").href = route.url;
-      item.querySelector(".route-code").textContent = route.code;
-      item.querySelector(".route-name").textContent = route.name;
-      item.querySelector(".route-stops").textContent = route.stops;
-      const days = route.days.map(day => dayLabels[day]).filter(Boolean);
-      item.querySelector(".route-days").textContent = days.join(" · ") || "Güzergâh bilgisi";
-      return item;
-    }
+    function groupSchedules(data) {
+      if (Array.isArray(data.routes)) {
+        for (const route of data.routes) {
+          const url = municipalUrl(route?.url);
+          if (!url || !/^\/hatlar\/[a-z0-9-]+\/?$/.test(url.pathname) || !route.code || !route.name) continue;
+          const label = `${route.code} · ${route.name}`;
+          const days = Array.isArray(route.days)
+            ? Object.keys(SCHEDULE_DAYS).filter(day => route.days.includes(day))
+            : [];
+          if (!days.length) groups.diger.push({ label, url });
+          for (const day of days) {
+            const path = url.pathname.replace(/\/$/, "");
+            const pdf = new URL(`${path}/cizelge?gun=${SCHEDULE_DAYS[day]}`, url.origin);
+            groups[day].push({ label, url, pdf });
+          }
+        }
+        return;
+      }
 
-    function renderRoutes() {
-      const terms = searchText(search.value).trim().split(/\s+/);
-      const matches = routes.filter(route => {
-        if (selectedDay && !route.days.includes(selectedDay)) return false;
-        const text = searchText(`${route.code} ${route.name} ${route.stops}`);
-        return terms.every(term => text.includes(term));
-      });
-
-      status.textContent = matches.length
-        ? `${matches.length} hat`
-        : "Eşleşen hat bulunamadı. Aramayı veya sefer günü filtresini değiştirin.";
-      list.replaceChildren(...matches.map(createRoute));
-    }
-
-    function showLegacySchedules(data) {
-      const legacyList = document.getElementById("legacy-schedules");
-      for (const key of ["haftaici", "haftasonu", "arefe", "bayram", "diger"]) {
-        if (!Array.isArray(data[key])) continue;
-        for (const entry of data[key]) {
+      for (const day of Object.keys(groups)) {
+        if (!Array.isArray(data[day])) continue;
+        for (const entry of data[day]) {
           const url = municipalUrl(entry?.url);
           if (!url || !url.pathname.toLowerCase().endsWith(".pdf")) continue;
-          const item = document.createElement("li");
-          const link = document.createElement("a");
-          link.href = url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.className = "source-link";
-          link.textContent = entry.label || "Arşiv PDF çizelgesi";
-          item.append(link);
-          legacyList.append(item);
+          groups[day].push({ label: entry.label || "Sefer saatleri", url, pdf: url });
         }
       }
-      legacyList.hidden = !legacyList.children.length;
     }
 
-    search.addEventListener("input", renderRoutes);
-    for (const filter of filters) {
-      filter.addEventListener("click", () => {
-        selectedDay = filter.dataset.day;
-        for (const button of filters) button.setAttribute("aria-pressed", String(button === filter));
-        renderRoutes();
-      });
+    function setLink(link, url) {
+      link.classList.toggle("disabled", !url);
+      if (url) link.href = url.href;
+      else link.removeAttribute("href");
     }
 
-    async function loadRoutes() {
+    function showSchedule() {
+      const selected = items[select.selectedIndex];
+      if (!selected) return;
+      setLink(pdfLink, selected.pdf);
+      setLink(detailLink, selected.url);
+      const link = document.createElement("a");
+      link.href = (selected.pdf || selected.url).href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      const action = selected.pdf ? "Çizelgeyi aç" : "Güzergâhı aç";
+      link.textContent = `${selected.label} — ${action}`;
+      placeholder.replaceChildren(link);
+    }
+
+    function selectCategory(category) {
+      for (const tab of tabBar.children) {
+        const active = tab.dataset.category === category;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-pressed", String(active));
+      }
+
+      items = groups[category];
+      select.replaceChildren(...items.map(item => new Option(item.label)));
+      select.hidden = false;
+      status.hidden = true;
+      showSchedule();
+    }
+
+    function renderTabs() {
+      const available = Object.keys(groups).filter(key => groups[key].length);
+      if (!available.length) {
+        status.textContent = "Sefer çizelgelerine belediye sitesinden ulaşabilirsiniz.";
+        return;
+      }
+
+      for (const category of available) {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "tab-btn";
+        tab.dataset.category = category;
+        tab.textContent = LABELS[category];
+        tab.addEventListener("click", () => selectCategory(category));
+        tabBar.append(tab);
+      }
+      selectCategory(available[0]);
+    }
+
+    select.addEventListener("change", showSchedule);
+
+    async function loadData() {
       try {
         const response = await fetch("../data/links.json", { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
-        if (!data || Array.isArray(data) || typeof data !== "object") throw new Error("Geçersiz hat verisi");
-        if (Array.isArray(data.routes)) {
-          routes = data.routes.filter(route => route?.code && route.name && Array.isArray(route.days)
-            && /^\/hatlar\/[a-z0-9-]+\/?$/.test(municipalUrl(route.url)?.pathname ?? ""))
-            .sort((first, second) => Number(second.days.length > 0) - Number(first.days.length > 0));
-        }
-        if (!routes.length) {
-          showLegacySchedules(data);
-          status.textContent = "Güncel hat listesi için belediyenin sayfasını açın.";
-          status.classList.add("notice");
-          return;
-        }
-
-        document.getElementById("bus-controls").hidden = false;
-        renderRoutes();
-      } catch (error) {
-        status.textContent = "Hatlar yüklenemedi. Sefer saatleri için belediyenin hat listesini açın.";
-        status.classList.add("notice");
+        groupSchedules(await response.json());
+        renderTabs();
+      } catch {
+        status.textContent = "Çizelgeler yüklenemedi. Sefer saatlerine belediye sitesinden ulaşabilirsiniz.";
       }
     }
 
-    loadRoutes();
+    loadData();
   </script>
 </body>
+
 </html>
