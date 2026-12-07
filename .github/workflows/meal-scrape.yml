@@ -2,12 +2,16 @@ name: Yemek Scraper
 
 on:
   schedule:
-    # Her ayın 1'i ile 7'si arası 03:30 UTC = 06:30 TR (UTC+3)
+    # Ayın 1–7. günlerinde 03:30 UTC = 06:30 Türkiye saati.
     - cron: "30 3 1-7 * *"
   workflow_dispatch: # Elle de tetiklenebilir
 
 permissions:
   contents: write
+
+concurrency:
+  group: data-refresh-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   scrape-meal:
@@ -16,6 +20,8 @@ jobs:
     steps:
       - name: Checkout reposu al
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Python kur
         uses: actions/setup-python@v5
@@ -23,10 +29,15 @@ jobs:
           python-version: "3.12"
 
       - name: Bağımlılıkları kur
-        run: pip install requests beautifulsoup4
+        run: pip install requests beautifulsoup4 pdfplumber
 
       - name: Yemek scraper'ı çalıştır
-        run: python scraper.py --target meal
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            python -B scraper.py --target meal --force
+          else
+            python -B scraper.py --target meal
+          fi
 
       - name: Değişiklik var mı kontrol et
         id: check
@@ -42,4 +53,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/yemek.json
           git commit -m "chore: yemek verisi güncellendi [$(date -u +'%Y-%m-%d')]"
-          git push
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF"

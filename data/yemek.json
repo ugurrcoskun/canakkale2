@@ -1,95 +1,114 @@
 {
-  "generatedAt": "2026-10-07T13:31:07.186403+03:00",
+  "generatedAt": "2026-12-07T14:41:45.517352+03:00",
   "osem": {
-    "sourceUrl": "https://yemek.comu.edu.tr/",
-    "date": "7 Ekim 2026, Çarşamba",
+    "sourceUrl": "https://cdn.comu.edu.tr/cms/sks/files/32096_aralik-2026-yemek-menusu.pdf",
+    "date": "7 Aralık 2026, Pazartesi",
     "items": [
-      "Mercimek Çorba (233)",
-      "Izgara Tavuk Kanat (386) Patates Püresi (137)",
-      "Garnitürlü Pirinç Pilavı (359)",
-      "Cevizli Baklava (482)"
+      "Ezogelin Çorba (230)",
+      "Et Döner (318) Lavaş (227)",
+      "Arpa Şehriye Pilavı (360)",
+      "Ayran (74)"
     ],
     "monthly": {
-      "yearMonth": "2026-10",
+      "yearMonth": "2026-12",
+      "complete": true,
       "days": {
-        "2026-10-29": {
-          "date": "29 Ekim 2026, Perşembe",
+        "2026-10-01": {
+          "date": "1 Ekim 2026, Perşembe",
+          "items": [
+            "Tarhana Çorba (194)",
+            "Hünkarbeğendi (446)",
+            "Tel Şeh.Pirinç Pilavı (345)",
+            "Ballı Balım (380)"
+          ]
+        },
+        "2026-10-02": {
+          "date": "2 Ekim 2026, Cuma",
+          "items": [
+            "Mercimek Çorba (233)",
+            "Köri Soslu Tavuk (389)",
+            "Sebzeli Bulgur Pilavı (288)",
+            "Cacık (118)"
+          ]
+        },
+        "2026-10-05": {
+          "date": "5 Ekim 2026, Pazartesi",
           "items": [
             "Ezogelin Çorba (230)",
-            "Buğu Kebabı (453)",
+            "Et Döner (318) Köz Domates Biber (18)",
             "Arpa Şehriye Pilavı (360)",
-            "Revani (424)"
+            "Ayran (74)"
           ]
         },
-        "2026-10-28": {
-          "date": "28 Ekim 2026, Çarşamba",
+        "2026-10-06": {
+          "date": "6 Ekim 2026, Salı",
+          "items": [
+            "Buğday Çorba (164)",
+            "Tas Kebabı (374)",
+            "Su Böreği (430)",
+            "Karışık Salata (70)"
+          ]
+        },
+        "2026-10-07": {
+          "date": "7 Ekim 2026, Çarşamba",
+          "items": [
+            "Mercimek Çorba (233)",
+            "Izgara Tavuk Kanat (386) Patates Püresi (137)",
+            "Garnitürlü Pirinç Pilavı (359)",
+            "Cevizli Baklava (482)"
+          ]
+        },
+        "2026-10-08": {
+          "date": "8 Ekim 2026, Perşembe",
+          "items": [
+            "Düğün Çorba (174)",
+            "Sebzeli Tavuk Kebabı (301)",
+            "Salçalı Makarna (321)",
+            "Fıstıklı İrmik Helvası (480)"
+          ]
+        },
+        "2026-10-09": {
+          "date": "9 Ekim 2026, Cuma",
           "items": [
             "Domates Çorba (153)",
-            "Çıtır Tavuk (314) Küp Patates (151)",
-            "Peynirli Börek (430)",
-            "Kakaolu Puding (219)"
-          ]
-        },
-        "2026-10-27": {
-          "date": "27 Ekim 2026, Salı",
-          "items": [
-            "Tavuksuyu Çorba (198)",
-            "Ankara Tava (511)",
-            "Karışık Kızartma (335)",
+            "Ekşili Köfte (467)",
+            "Şehriyeli Kuskus (353)",
             "Yoğurt (124)"
           ]
         },
-        "2026-10-26": {
-          "date": "26 Ekim 2026, Pazartesi",
+        "2026-10-12": {
+          "date": "12 Ekim 2026, Pazartesi",
           "items": [
-            "Kre. Brokoli Çorba (151)",
-            "Kadınbudu Köfte (477) Haydari (55)",
-            "Dom. Sos. Makarna (317)",
-            "Meyve Suyu (100)"
+            "Tel Şehriye Çorba (124)",
+            "Etli Kuru Fasulye (382)",
+            "Bahar Pilavı (259)",
+            "Biber Borani (117)"
           ]
         },
-        "2026-10-23": {
-          "date": "23 Ekim 2026, Cuma",
-          "items": [
-            "Arpa Şehriye Çorba (167)",
-            "İslim Köfte (418)",
-            "Peynirli Erişte (264)",
-            "Sakızlı Muhallebi (177)"
-          ]
-        },
-        "2026-10-22": {
-          "date": "22 Ekim 2026, Perşembe",
-          "items": [
-            "Düğün Çorba (174)",
-            "Tavuk Sote (328)",
-            "Sosyete Mantısı (357)",
-            "Çoban Salata (75)"
-          ]
-        },
-        "2026-10-21": {
-          "date": "21 Ekim 2026, Çarşamba",
-          "items": [
-            "Lebeniye Çorba (151)",
-            "Ali Nazik (359)",
-            "Tel Şeh.Pirinç Pilavı (345)",
-            "Tulumba Tatlısı (495)"
-          ]
-        },
-        "2026-10-20": {
-          "date": "20 Ekim 2026, Salı",
-          "items": [
-            "Yayla Çorba (239)",
-            "Patlıcan Musakka (439)",
-            "Zerd. Bulgur Pilavı (270)",
-            "Yoğ. Közl. Kapya Biber (126)"
-          ]
-        },
-        "2026-10-19": {
-          "date": "19 Ekim 2026, Pazartesi",
+        "2026-10-13": {
+          "date": "13 Ekim 2026, Salı",
           "items": [
             "Ezogelin Çorba (230)",
-            "Tavuk Şinitzel (414) Haydari (18)",
-            "Mısırlı Kuskus (323)",
+            "Tavuk Kavurma (317)",
+            "Yoğurtlu Mantı (381)",
+            "Muz (128)"
+          ]
+        },
+        "2026-10-14": {
+          "date": "14 Ekim 2026, Çarşamba",
+          "items": [
+            "Tavuksuyu Çorba (198)",
+            "İzmir Köfte (442)",
+            "Erişte Kavurma (235)",
+            "Peynir Tatlısı (261)"
+          ]
+        },
+        "2026-10-15": {
+          "date": "15 Ekim 2026, Perşembe",
+          "items": [
+            "Kre. Mantar Çorba (151)",
+            "Tavuk But (395) Marul Salatası (61)",
+            "Arpa Şehriye Pilavı (360)",
             "Ayran (74)"
           ]
         },
@@ -102,103 +121,492 @@
             "Islak Kek (301)"
           ]
         },
-        "2026-10-15": {
-          "date": "15 Ekim 2026, Perşembe",
+        "2026-10-19": {
+          "date": "19 Ekim 2026, Pazartesi",
           "items": [
-            "Kre. Mantar Çorba (151)",
-            "Tavuk But (395) Marul Salatası (61)",
-            "Arpa Şehriye Pilavı (360)",
+            "Ezogelin Çorba (230)",
+            "Tavuk Şinitzel (414) Haydari (18)",
+            "Mısırlı Kuskus (323)",
             "Ayran (74)"
           ]
         },
-        "2026-10-14": {
-          "date": "14 Ekim 2026, Çarşamba",
+        "2026-10-20": {
+          "date": "20 Ekim 2026, Salı",
+          "items": [
+            "Yayla Çorba (239)",
+            "Patlıcan Musakka (439)",
+            "Zerd. Bulgur Pilavı (270)",
+            "Yoğ. Közl. Kapya Biber (126)"
+          ]
+        },
+        "2026-10-21": {
+          "date": "21 Ekim 2026, Çarşamba",
+          "items": [
+            "Lebeniye Çorba (151)",
+            "Ali Nazik (359)",
+            "Tel Şeh.Pirinç Pilavı (345)",
+            "Tulumba Tatlısı (495)"
+          ]
+        },
+        "2026-10-22": {
+          "date": "22 Ekim 2026, Perşembe",
+          "items": [
+            "Düğün Çorba (174)",
+            "Tavuk Sote (328)",
+            "Sosyete Mantısı (357)",
+            "Çoban Salata (75)"
+          ]
+        },
+        "2026-10-23": {
+          "date": "23 Ekim 2026, Cuma",
+          "items": [
+            "Arpa Şehriye Çorba (167)",
+            "İslim Köfte (418)",
+            "Peynirli Erişte (264)",
+            "Sakızlı Muhallebi (177)"
+          ]
+        },
+        "2026-10-26": {
+          "date": "26 Ekim 2026, Pazartesi",
+          "items": [
+            "Kre. Brokoli Çorba (151)",
+            "Kadınbudu Köfte (477) Haydari (55)",
+            "Dom. Sos. Makarna (317)",
+            "Meyve Suyu (100)"
+          ]
+        },
+        "2026-10-27": {
+          "date": "27 Ekim 2026, Salı",
           "items": [
             "Tavuksuyu Çorba (198)",
-            "İzmir Köfte (442)",
-            "Erişte Kavurma (235)",
-            "Peynir Tatlısı (261)"
-          ]
-        },
-        "2026-10-13": {
-          "date": "13 Ekim 2026, Salı",
-          "items": [
-            "Ezogelin Çorba (230)",
-            "Tavuk Kavurma (317)",
-            "Yoğurtlu Mantı (381)",
-            "Muz (128)"
-          ]
-        },
-        "2026-10-12": {
-          "date": "12 Ekim 2026, Pazartesi",
-          "items": [
-            "Tel Şehriye Çorba (124)",
-            "Etli Kuru Fasulye (382)",
-            "Bahar Pilavı (259)",
-            "Biber Borani (117)"
-          ]
-        },
-        "2026-10-09": {
-          "date": "9 Ekim 2026, Cuma",
-          "items": [
-            "Domates Çorba (153)",
-            "Ekşili Köfte (467)",
-            "Şehriyeli Kuskus (353)",
+            "Ankara Tava (511)",
+            "Karışık Kızartma (335)",
             "Yoğurt (124)"
           ]
         },
-        "2026-10-08": {
-          "date": "8 Ekim 2026, Perşembe",
+        "2026-10-28": {
+          "date": "28 Ekim 2026, Çarşamba",
           "items": [
-            "Düğün Çorba (174)",
-            "Sebzeli Tavuk Kebabı (301)",
-            "Salçalı Makarna (321)",
-            "Fıstıklı İrmik Helvası (480)"
+            "Domates Çorba (153)",
+            "Çıtır Tavuk (314) Küp Patates (151)",
+            "Peynirli Börek (430)",
+            "Kakaolu Puding (219)"
           ]
         },
-        "2026-10-07": {
-          "date": "7 Ekim 2026, Çarşamba",
-          "items": [
-            "Mercimek Çorba (233)",
-            "Izgara Tavuk Kanat (386) Patates Püresi (137)",
-            "Garnitürlü Pirinç Pilavı (359)",
-            "Cevizli Baklava (482)"
-          ]
-        },
-        "2026-10-06": {
-          "date": "6 Ekim 2026, Salı",
-          "items": [
-            "Buğday Çorba (164)",
-            "Tas Kebabı (374)",
-            "Su Böreği (430)",
-            "Karışık Salata (70)"
-          ]
-        },
-        "2026-10-05": {
-          "date": "5 Ekim 2026, Pazartesi",
+        "2026-10-29": {
+          "date": "29 Ekim 2026, Perşembe",
           "items": [
             "Ezogelin Çorba (230)",
-            "Et Döner (318) Köz Domates Biber (18)",
+            "Buğu Kebabı (453)",
             "Arpa Şehriye Pilavı (360)",
+            "Revani (424)"
+          ]
+        },
+        "2026-11-02": {
+          "date": "2 Kasım 2026, Pazartesi",
+          "items": [
+            "Buğday Çorba (164)",
+            "Et Döner (318) Elma Dilim Patates (151)",
+            "Arpa Şeh.Pirinç Pilavı (345)",
             "Ayran (74)"
           ]
         },
-        "2026-10-02": {
-          "date": "2 Ekim 2026, Cuma",
+        "2026-11-03": {
+          "date": "3 Kasım 2026, Salı",
+          "items": [
+            "Ezogelin Çorba (230)",
+            "Beşamel Soslu Tavuk (445)",
+            "Makarna Kavurma (310)",
+            "Karışık Salata (70)"
+          ]
+        },
+        "2026-11-04": {
+          "date": "4 Kasım 2026, Çarşamba",
+          "items": [
+            "Tarhana Çorba (194)",
+            "Çoban Kavurma (363) Patates Püresi (137)",
+            "Nohutlu Bulgur Pilavı (314)",
+            "Ballı Balım (380)"
+          ]
+        },
+        "2026-11-05": {
+          "date": "5 Kasım 2026, Perşembe",
+          "items": [
+            "Düğün Çorba (174)",
+            "Izgara Tavuk Kanat (386) Haşlanmış Sebze (18)",
+            "Yoğurtlu Erişte (298)",
+            "Pancar Turşusu (38)"
+          ]
+        },
+        "2026-11-06": {
+          "date": "6 Kasım 2026, Cuma",
           "items": [
             "Mercimek Çorba (233)",
-            "Köri Soslu Tavuk (389)",
+            "Kıymalı Türlü (414)",
+            "Patatesli Gül Böreği (377)",
+            "Sütlaç (213)"
+          ]
+        },
+        "2026-11-09": {
+          "date": "9 Kasım 2026, Pazartesi",
+          "items": [
+            "Tavuksuyu Çorba (198)",
+            "Etli Nohut (392)",
             "Sebzeli Bulgur Pilavı (288)",
             "Cacık (118)"
           ]
         },
-        "2026-10-01": {
-          "date": "1 Ekim 2026, Perşembe",
+        "2026-11-10": {
+          "date": "10 Kasım 2026, Salı",
+          "items": [
+            "Arpa Şehriye Çorba (124)",
+            "Tavuk Kavurma (317)",
+            "Yoğurtlu Mantı (381)",
+            "Fıstıklı İrmik Helvası (480)"
+          ]
+        },
+        "2026-11-11": {
+          "date": "11 Kasım 2026, Çarşamba",
+          "items": [
+            "Domates Çorba (153)",
+            "Ali Nazik (359)",
+            "Tel Şeh.Pirinç Pilavı (345)",
+            "Tulumba Tatlısı (495)"
+          ]
+        },
+        "2026-11-12": {
+          "date": "12 Kasım 2026, Perşembe",
+          "items": [
+            "Köylü Çorba (176)",
+            "Fırın Tavuk But (395) Küp Patates (151)",
+            "Peynirli Makarna (341)",
+            "Yoğurt (124)"
+          ]
+        },
+        "2026-11-13": {
+          "date": "13 Kasım 2026, Cuma",
+          "items": [
+            "Ezogelin Çorba (230)",
+            "Ekşili Köfte (467)",
+            "Arpa Şehriye Pilavı (360)",
+            "Fasulye Piyazı (248)"
+          ]
+        },
+        "2026-11-16": {
+          "date": "16 Kasım 2026, Pazartesi",
+          "items": [
+            "Mercimek Çorba (233)",
+            "Kadınbudu Köfte (477) Havuç Tarator (63)",
+            "Salçalı Makarna (321)",
+            "Meyve Suyu (100)"
+          ]
+        },
+        "2026-11-17": {
+          "date": "17 Kasım 2026, Salı",
+          "items": [
+            "Buğday Çorba (164)",
+            "Tavuk Külbastı (275) Patates Püresi (137)",
+            "Mısırlı Pirinç Pilavı (315)",
+            "Kazandibi (177)"
+          ]
+        },
+        "2026-11-18": {
+          "date": "18 Kasım 2026, Çarşamba",
+          "items": [
+            "Kremalı Mantar Çorba (151)",
+            "Et Sote (370) Lavaş (225)",
+            "Erişte Kavurma (235)",
+            "Yoğ. Kereviz Salatası (160)"
+          ]
+        },
+        "2026-11-19": {
+          "date": "19 Kasım 2026, Perşembe",
+          "items": [
+            "Düğün Çorba (174)",
+            "Tavuk Döner (287) Marul Salatası (62)",
+            "Sade Bulgur Pilavı (271)",
+            "Ayran (74)"
+          ]
+        },
+        "2026-11-20": {
+          "date": "20 Kasım 2026, Cuma",
           "items": [
             "Tarhana Çorba (194)",
-            "Hünkarbeğendi (446)",
+            "Karnabahar Graten (364)",
+            "Arpa Şeh.Pirinç Pilavı (345)",
+            "Trileçe (285)"
+          ]
+        },
+        "2026-11-23": {
+          "date": "23 Kasım 2026, Pazartesi",
+          "items": [
+            "Ezogelin Çorba (230)",
+            "Tavuk Pane (414) Haydari (55)",
+            "Garnitürlü Kuskus (392)",
+            "Karışık Salata (70)"
+          ]
+        },
+        "2026-11-24": {
+          "date": "24 Kasım 2026, Salı",
+          "items": [
+            "Anadolu Çorba (96)",
+            "Tas Kebabı (374)",
+            "Arpa Şehriye Pilavı (360)",
+            "Peynir Tatlısı (254)"
+          ]
+        },
+        "2026-11-25": {
+          "date": "25 Kasım 2026, Çarşamba",
+          "items": [
+            "Mercimek Çorba (233)",
+            "Tavuk Sote (328)",
+            "Su Böreği (430)",
+            "Çikolatalı Puding (306)"
+          ]
+        },
+        "2026-11-26": {
+          "date": "26 Kasım 2026, Perşembe",
+          "items": [
+            "Sebze Çorba (144)",
+            "Pür.Hasanpaşa Köfte (490)",
             "Tel Şeh.Pirinç Pilavı (345)",
+            "Yoğurt (124)"
+          ]
+        },
+        "2026-11-27": {
+          "date": "27 Kasım 2026, Cuma",
+          "items": [
+            "Tavuksuyu Çorba (198)",
+            "Et Döner (318) Sebze Söğüş (18)",
+            "Körili Bulgur Pilavı (286)",
+            "Ayran (74)"
+          ]
+        },
+        "2026-11-30": {
+          "date": "30 Kasım 2026, Pazartesi",
+          "items": [
+            "Tarhana Çorba (194)",
+            "Etli Kuru Fasulye (382)",
+            "Arpa Şeh.Pirinç Pilavı (345)",
+            "Şekerpare (340)"
+          ]
+        },
+        "2026-12-01": {
+          "date": "1 Aralık 2026, Salı",
+          "items": [
+            "Ezogelin Çorba (230)",
+            "Tavuk Baget (386) Elma Dilim Patates (152)",
+            "Kısır (283)",
+            "Yoğurt (124)"
+          ]
+        },
+        "2026-12-02": {
+          "date": "2 Aralık 2026, Çarşamba",
+          "items": [
+            "Yayla Çorba (239)",
+            "Hünkarbeğendi (446)",
+            "Erişte Kavurma (235)",
+            "Mandalina (69)"
+          ]
+        },
+        "2026-12-03": {
+          "date": "3 Aralık 2026, Perşembe",
+          "items": [
+            "Mercimek Çorba (233)",
+            "Barb.Soslu Tavuk (313)",
+            "Fırın Makarna (447)",
+            "Havuç Tarator (127)"
+          ]
+        },
+        "2026-12-04": {
+          "date": "4 Aralık 2026, Cuma",
+          "items": [
+            "Tavuksuyu Çorba (198)",
+            "İzmir Köfte (442)",
+            "Peynirli Kuskus (343)",
+            "Sütlaç (213)"
+          ]
+        },
+        "2026-12-07": {
+          "date": "7 Aralık 2026, Pazartesi",
+          "items": [
+            "Ezogelin Çorba (230)",
+            "Et Döner (318) Lavaş (227)",
+            "Arpa Şehriye Pilavı (360)",
+            "Ayran (74)"
+          ]
+        },
+        "2026-12-08": {
+          "date": "8 Aralık 2026, Salı",
+          "items": [
+            "Anadolu Çorba (96)",
+            "Tavuk Kanat (386)",
+            "Közl.Domates Biber (12)",
+            "Dom.Sos.Spagetti (315)",
+            "Mısırlı Kıvırcık Salata (78)"
+          ]
+        },
+        "2026-12-09": {
+          "date": "9 Aralık 2026, Çarşamba",
+          "items": [
+            "Tel Şehriye Çorba (124)",
+            "Patlıcan Musakka (439)",
+            "Melek Pilavı (354)",
+            "Cevizli Baklava (482)"
+          ]
+        },
+        "2026-12-10": {
+          "date": "10 Aralık 2026, Perşembe",
+          "items": [
+            "Kre.Mantar Çorba (121)",
+            "Çıtır Tavuk (314)",
+            "Küp Patates (152)",
+            "Karışık Börek (345)",
+            "Yoğurt (124)"
+          ]
+        },
+        "2026-12-11": {
+          "date": "11 Aralık 2026, Cuma",
+          "items": [
+            "Mercimek Çorba (233)",
+            "Tas Kebabı (374)",
+            "Tel Şeh.Bulgur Pilavı (305)",
+            "Çikolatalı Puding (306)"
+          ]
+        },
+        "2026-12-14": {
+          "date": "14 Aralık 2026, Pazartesi",
+          "items": [
+            "Domates Çorba (153)",
+            "Kadınbudu Köfte (477)",
+            "Yoğurtlu Pancar (65)",
+            "Makarna Kavurma (310)",
+            "Meyve Suyu (100)"
+          ]
+        },
+        "2026-12-15": {
+          "date": "15 Aralık 2026, Salı",
+          "items": [
+            "Düğün Çorba (174)",
+            "Tavuk Sote (328)",
+            "Yoğurtlu Mantı (381)",
+            "Trileçe (285)"
+          ]
+        },
+        "2026-12-16": {
+          "date": "16 Aralık 2026, Çarşamba",
+          "items": [
+            "Ezogelin Çorba (230)",
+            "Püreli Misket Köfte (488)",
+            "Şehriyeli Kuskus (353)",
+            "Kazandibi (177)"
+          ]
+        },
+        "2026-12-17": {
+          "date": "17 Aralık 2026, Perşembe",
+          "items": [
+            "Buğday Çorba (164)",
+            "Tavuk Döner (287)",
+            "Havuç Turp Salatası (42)",
+            "Tel Şeh.Pirinç Pilavı (345)",
+            "Ayran (100)"
+          ]
+        },
+        "2026-12-18": {
+          "date": "18 Aralık 2026, Cuma",
+          "items": [
+            "Sebze Çorba (144)",
+            "Buğu Kebabı (453)",
+            "Sade Bulgur Pilavı (271)",
+            "Portakal (138)"
+          ]
+        },
+        "2026-12-21": {
+          "date": "21 Aralık 2026, Pazartesi",
+          "items": [
+            "Tavuksuyu Çorba (198)",
+            "Etli Nohut (392)",
+            "Sade Pirinç Pilavı (306)",
+            "Cacık (118)"
+          ]
+        },
+        "2026-12-22": {
+          "date": "22 Aralık 2026, Salı",
+          "items": [
+            "Ezogelin Çorba (230)",
+            "Fırın Tavuk But (395)",
+            "Küp Patates (152)",
+            "Peynirli Erişte (264)",
             "Ballı Balım (380)"
+          ]
+        },
+        "2026-12-23": {
+          "date": "23 Aralık 2026, Çarşamba",
+          "items": [
+            "Mercimek Çorba (233)",
+            "Çoban Kavurma (363)",
+            "Lavaş (227)",
+            "Arpa Şehriye Pilavı (360)",
+            "Yoğurt (124)"
+          ]
+        },
+        "2026-12-24": {
+          "date": "24 Aralık 2026, Perşembe",
+          "items": [
+            "Köylü Çorba (176)",
+            "Tavuk Şinitzel (414)",
+            "Coleslaw Salata (62)",
+            "Karışık Börek (345)",
+            "Karışık Turşu (38)"
+          ]
+        },
+        "2026-12-25": {
+          "date": "25 Aralık 2026, Cuma",
+          "items": [
+            "Tarhana Çorba (194)",
+            "Izgara Köfte (275)",
+            "Fasulye Piyazı (124)",
+            "Salçalı Makarna (321)",
+            "Fıstıklı İrmik Helvası (480)"
+          ]
+        },
+        "2026-12-28": {
+          "date": "28 Aralık 2026, Pazartesi",
+          "items": [
+            "Lebeniye Çorba (151)",
+            "Et Döner (318)",
+            "Elma Dilim Patates (152)",
+            "Sebzeli Bulgur Pilavı (288)",
+            "Ayran (74)"
+          ]
+        },
+        "2026-12-29": {
+          "date": "29 Aralık 2026, Salı",
+          "items": [
+            "Domates Çorba (153)",
+            "Tavuk Külbastı (275)",
+            "Rus Salatası (85)",
+            "Mısırlı Kuskus (85)",
+            "Kadayıf (380)"
+          ]
+        },
+        "2026-12-30": {
+          "date": "30 Aralık 2026, Çarşamba",
+          "items": [
+            "Mercimek Çorba (233)",
+            "Ali Nazik (359)",
+            "Nohutlu Pirinç Pilavı (342)",
+            "Karışık Salata (70)"
+          ]
+        },
+        "2026-12-31": {
+          "date": "31 Aralık 2026, Perşembe",
+          "items": [
+            "Düğün Çorba (174)",
+            "Tavuk Pirzola (388)",
+            "Sebze Söğüş (12)",
+            "Peynirli Makarna (341)",
+            "Islak Kek (301)"
           ]
         }
       }
@@ -206,34 +614,36 @@
   },
   "kyk": {
     "sourceUrl": "https://yurtmenu.net/canakkale",
-    "date": "Çarşamba, 7 Ekim 2026",
+    "date": "7 Aralık 2026, Pazartesi",
     "sabah": {
-      "date": "Çarşamba, 7 Ekim 2026",
+      "date": "7 Aralık 2026, Pazartesi",
       "items": [
-        "Haşlanmış Yumurta",
-        "Sosis Kızartması",
-        "Peynirli/Ispanaklı Börek",
+        "Sade Omlet",
+        "Patates Salatası",
+        "Zeytinli / Peynirli Açma",
         "Beyaz Peynir",
-        "Siyah/Yeşil Zeytin",
+        "Siyah / Yeşil Zeytin",
         "500 ml Su",
         "Çeyrek Ekmek"
       ],
-      "calories": "884 kcal"
+      "calories": "931 kcal"
     },
     "aksam": {
-      "date": "Çarşamba, 7 Ekim 2026",
+      "date": "7 Aralık 2026, Pazartesi",
       "items": [
-        "Yayla Çorbası / Mercimek Çorbası",
-        "Izgara Köfte +Garnitür / Izgara Tavuk +Garnitür / Mücver +Yoğurt",
-        "Salçalı Makarna",
-        "Trileçe",
+        "Tarhana Çorbası / Düğün Çorbası",
+        "Kuru Fasulye / Mücver + Yoğurt",
+        "Şehriyeli Pirinç Pilavı",
+        "Turşu",
+        "Fındıklı Şekerpare",
         "500 ml Su",
         "Çeyrek Ekmek"
       ],
       "calories": "1100-1500 kcal"
     },
     "monthly": {
-      "yearMonth": "2026-10",
+      "yearMonth": "2026-12",
+      "complete": true,
       "days": {
         "2026-10-01": {
           "date": "Perşembe, 1 Ekim 2026",
@@ -1101,6 +1511,879 @@
               "Et Sote +Patates Püresi / Püreli Tavuk Sote / Barbunya Yemeği",
               "Şehriyeli Pirinç Pilavı",
               "Supangle",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-01": {
+          "date": "1 Aralık 2026, Salı",
+          "sabah": {
+            "date": "1 Aralık 2026, Salı",
+            "items": [
+              "Kaşarlı Omlet",
+              "Sosis Kızartması",
+              "Dereotlu Poğaça",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "960 kcal"
+          },
+          "aksam": {
+            "date": "1 Aralık 2026, Salı",
+            "items": [
+              "Terbiyeli Şehriye Çorbası / Mahluta Çorbası",
+              "Tavuk Fajita / Et Fajita / İmam Bayıldı",
+              "Spagetti Napoliten",
+              "Çoban Salata",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-02": {
+          "date": "2 Aralık 2026, Çarşamba",
+          "sabah": {
+            "date": "2 Aralık 2026, Çarşamba",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Patates Kavurması",
+              "Simit",
+              "Ezine Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "2 Aralık 2026, Çarşamba",
+            "items": [
+              "Düğün Çorbası / Domates Çorbası",
+              "Nohut Yemeği / Ispanak Graten",
+              "Salçalı Bulgur Pilavı",
+              "Cevizli Baklava",
+              "Turşu",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-03": {
+          "date": "3 Aralık 2026, Perşembe",
+          "sabah": {
+            "date": "3 Aralık 2026, Perşembe",
+            "items": [
+              "Sucuklu Omlet",
+              "Mevsim Sebzeleri Söğüş",
+              "Çikolatalı Milföy Börek",
+              "Kaşar Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "3 Aralık 2026, Perşembe",
+            "items": [
+              "Çeşmi Nigar Çorbası / Tarhana Çorbası",
+              "Çiftlik Köfte / Tavuklu Hünkar Beğendi / Mücver + Yoğurt",
+              "Pirinç Pilavı",
+              "Karışık Salata",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-04": {
+          "date": "4 Aralık 2026, Cuma",
+          "sabah": {
+            "date": "4 Aralık 2026, Cuma",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Patates Kızartması",
+              "Karışık Pizza",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "864 kcal"
+          },
+          "aksam": {
+            "date": "4 Aralık 2026, Cuma",
+            "items": [
+              "Ezogelin Çorbası / Havuç Çorbası",
+              "Izgara Tavuk + Garnitür / Yeşil Mercimek Yemeği",
+              "Cevizli Erişte",
+              "Cacık",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-05": {
+          "date": "5 Aralık 2026, Cumartesi",
+          "sabah": {
+            "date": "5 Aralık 2026, Cumartesi",
+            "items": [
+              "Peynirli Omlet",
+              "Mevsim Sebzeleri Söğüş",
+              "Pişi + Reçel",
+              "Labne Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "5 Aralık 2026, Cumartesi",
+            "items": [
+              "Salçalı Şehriye Çorbası / Yayla Çorbası",
+              "Çökertme Kebabı / Tavuklu Çökertme Kebabı / Sebze Graten",
+              "Domatesli Bulgur Pilavı",
+              "Ezme",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-06": {
+          "date": "6 Aralık 2026, Pazar",
+          "sabah": {
+            "date": "6 Aralık 2026, Pazar",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Patates Kavurması",
+              "Peynirli / Ispanaklı Börek",
+              "Kaşar Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "750 kcal"
+          },
+          "aksam": {
+            "date": "6 Aralık 2026, Pazar",
+            "items": [
+              "Mercimek Çorbası / Domates Çorbası",
+              "Galeta Unlu Tavuk + Garnitür / Bezelye Yemeği",
+              "Salçalı Makarna",
+              "Islak Kek",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-07": {
+          "date": "7 Aralık 2026, Pazartesi",
+          "sabah": {
+            "date": "7 Aralık 2026, Pazartesi",
+            "items": [
+              "Sade Omlet",
+              "Patates Salatası",
+              "Zeytinli / Peynirli Açma",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "931 kcal"
+          },
+          "aksam": {
+            "date": "7 Aralık 2026, Pazartesi",
+            "items": [
+              "Tarhana Çorbası / Düğün Çorbası",
+              "Kuru Fasulye / Mücver + Yoğurt",
+              "Şehriyeli Pirinç Pilavı",
+              "Turşu",
+              "Fındıklı Şekerpare",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-08": {
+          "date": "8 Aralık 2026, Salı",
+          "sabah": {
+            "date": "8 Aralık 2026, Salı",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Mevsim Sebzeleri Söğüş",
+              "Simit",
+              "Çeçil Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "8 Aralık 2026, Salı",
+            "items": [
+              "Ezogelin Çorbası / Şafak Çorbası",
+              "Lavaşta Tavuk Tantuni / Pırasa Yemeği",
+              "Spagetti Napoliten",
+              "Ayran",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-09": {
+          "date": "9 Aralık 2026, Çarşamba",
+          "sabah": {
+            "date": "9 Aralık 2026, Çarşamba",
+            "items": [
+              "Menemen",
+              "Patates Kızartması",
+              "Sosisli Milföy Börek",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "9 Aralık 2026, Çarşamba",
+            "items": [
+              "Mercimek Çorbası / Terbiyeli Şehriye Çorbası",
+              "Et Sote + Patates Püresi / Karnabahar Kızartması + Yoğurt",
+              "Salçalı Bulgur Pilavı",
+              "Magnolia",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-10": {
+          "date": "10 Aralık 2026, Perşembe",
+          "sabah": {
+            "date": "10 Aralık 2026, Perşembe",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Salçalı Sosis",
+              "Sade Poğaça",
+              "Kaşar Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "10 Aralık 2026, Perşembe",
+            "items": [
+              "Çeşmi Nigar Çorbası / Sebze Çorbası",
+              "Beşamel Soslu Tavuk / Sebze Musakka / Karışık Dolma + Yoğurt",
+              "Salçalı Makarna",
+              "Kaşık Salata",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-11": {
+          "date": "11 Aralık 2026, Cuma",
+          "sabah": {
+            "date": "11 Aralık 2026, Cuma",
+            "items": [
+              "Kaşarlı Omlet",
+              "Haşlanmış Patates + Domates, Salatalık",
+              "Simit",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "11 Aralık 2026, Cuma",
+            "items": [
+              "Tarhana Çorbası / Köz Biber Çorbası",
+              "Hamburger / Ispanak Yemeği + Yoğurt",
+              "Patates Kızartması + Ketçap + Mayonez",
+              "Ayran / Meyve Suyu",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-12": {
+          "date": "12 Aralık 2026, Cumartesi",
+          "sabah": {
+            "date": "12 Aralık 2026, Cumartesi",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Patates Sosis Kızartması",
+              "Peynirli / Ispanaklı Börek",
+              "Krem Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "12 Aralık 2026, Cumartesi",
+            "items": [
+              "Ezogelin Çorbası / Yayla Çorbası",
+              "Galeta Unlu Tavuk + Garnitür / Taze Fasulye Yemeği",
+              "Yoğurtlu Soslu Mantı (Etsiz)",
+              "Lahana Havuç Salata",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-13": {
+          "date": "13 Aralık 2026, Pazar",
+          "sabah": {
+            "date": "13 Aralık 2026, Pazar",
+            "items": [
+              "Sucuklu Omlet",
+              "Patates Kroket",
+              "Mozaik Kek",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "629 kcal"
+          },
+          "aksam": {
+            "date": "13 Aralık 2026, Pazar",
+            "items": [
+              "Salçalı Şehriye Çorbası / Kremalı Mantar Çorbası",
+              "Lavaşta Et Fajita / Barbunya Yemeği",
+              "Pirinç Pilavı",
+              "Ayran",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-14": {
+          "date": "14 Aralık 2026, Pazartesi",
+          "sabah": {
+            "date": "14 Aralık 2026, Pazartesi",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Mevsim Sebzeleri Söğüş",
+              "Sade Poğaça + Reçel",
+              "Kaşar Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "14 Aralık 2026, Pazartesi",
+            "items": [
+              "Ezogelin Çorbası / Havuç Çorbası",
+              "Tavuk Külbastı + Garnitür / Sebze Graten",
+              "Makarna (Sos Çeşitleri)",
+              "Havuç Tarator",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-15": {
+          "date": "15 Aralık 2026, Salı",
+          "sabah": {
+            "date": "15 Aralık 2026, Salı",
+            "items": [
+              "Sade Omlet",
+              "Patates Kızartması",
+              "Kaşarlı Milföy Börek",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "15 Aralık 2026, Salı",
+            "items": [
+              "Mercimek Çorbası / Tarhana Çorbası",
+              "Püreli Rosto Köfte / Karnabahar Kızartması + Yoğurt",
+              "Sebzeli Bulgur Pilavı",
+              "Havuç Aysberg Salata",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-16": {
+          "date": "16 Aralık 2026, Çarşamba",
+          "sabah": {
+            "date": "16 Aralık 2026, Çarşamba",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Sosis Kızartması",
+              "Simit",
+              "Örgü Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "16 Aralık 2026, Çarşamba",
+            "items": [
+              "Yayla Çorbası / Kaşarlı Domates Çorbası",
+              "Tavuklu Hünkar Beğendi / Biber Dolma + Yoğurt",
+              "Salçalı Makarna",
+              "Tahinli Cevizli Kabak Tatlısı",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-17": {
+          "date": "17 Aralık 2026, Perşembe",
+          "sabah": {
+            "date": "17 Aralık 2026, Perşembe",
+            "items": [
+              "Peynirli Omlet",
+              "Patates Salatası",
+              "Karışık Pizza",
+              "Labne Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "857 kcal"
+          },
+          "aksam": {
+            "date": "17 Aralık 2026, Perşembe",
+            "items": [
+              "Çeşmi Nigar Çorbası / Salçalı Şehriye Çorbası",
+              "Hamburger / Pırasa Yemeği",
+              "Patates Kızartması + Ketçap + Mayonez",
+              "Ayran / Meyve Suyu",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-18": {
+          "date": "18 Aralık 2026, Cuma",
+          "sabah": {
+            "date": "18 Aralık 2026, Cuma",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Karışık Kızartma",
+              "Dereotlu Poğaça",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "18 Aralık 2026, Cuma",
+            "items": [
+              "Düğün Çorbası / Mahluta Çorbası",
+              "Nohut Yemeği / Mücver + Yoğurt",
+              "Salçalı Bulgur Pilavı",
+              "Cevizli Baklava",
+              "Turşu",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-19": {
+          "date": "19 Aralık 2026, Cumartesi",
+          "sabah": {
+            "date": "19 Aralık 2026, Cumartesi",
+            "items": [
+              "Sucuklu Omlet",
+              "Haşlanmış Patates + Domates, Salatalık",
+              "Peynirli / Ispanaklı Börek",
+              "Kaşar Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "19 Aralık 2026, Cumartesi",
+            "items": [
+              "Mercimek Çorbası / Kremalı Mantar Çorbası",
+              "Galeta Unlu Tavuk + Garnitür / Bezelye Yemeği",
+              "Spagetti Napoliten",
+              "Haydari",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-20": {
+          "date": "20 Aralık 2026, Pazar",
+          "sabah": {
+            "date": "20 Aralık 2026, Pazar",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Patates Kavurması",
+              "Sade Poğaça + Reçel",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "20 Aralık 2026, Pazar",
+            "items": [
+              "Terbiyeli Şehriye Çorbası / Şafak Çorbası",
+              "Et Sote + Patates Püresi / Püreli Tavuk Sote / Taze Fasulye Yemeği",
+              "Pirinç Pilavı",
+              "Ayran",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-21": {
+          "date": "21 Aralık 2026, Pazartesi",
+          "sabah": {
+            "date": "21 Aralık 2026, Pazartesi",
+            "items": [
+              "Kaşarlı Omlet",
+              "Salçalı Sosis",
+              "Zeytinli / Peynirli Açma",
+              "Kaşar Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1015 kcal"
+          },
+          "aksam": {
+            "date": "21 Aralık 2026, Pazartesi",
+            "items": [
+              "Ezogelin Çorbası / Havuç Çorbası",
+              "Izgara Tavuk + Garnitür / Yeşil Mercimek Yemeği",
+              "Yoğurtlu Soslu Mantı (Etsiz)",
+              "Supangle",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-22": {
+          "date": "22 Aralık 2026, Salı",
+          "sabah": {
+            "date": "22 Aralık 2026, Salı",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Patates Kızartması",
+              "Sade Kek",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "22 Aralık 2026, Salı",
+            "items": [
+              "Tarhana Çorbası / Köz Biber Çorbası",
+              "Orman Kebabı / Köri Soslu Tavuk / Falafel + Yoğurt",
+              "Bulgur Pilavı",
+              "Karışık Salata",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-23": {
+          "date": "23 Aralık 2026, Çarşamba",
+          "sabah": {
+            "date": "23 Aralık 2026, Çarşamba",
+            "items": [
+              "Menemen",
+              "Haşlanmış Patates + Domates, Salatalık",
+              "Simit",
+              "Krem Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "23 Aralık 2026, Çarşamba",
+            "items": [
+              "Domates Çorbası / Toyga Çorbası",
+              "Tavuk Sarma / Karnabahar Kızartması + Yoğurt",
+              "Makarna (Sos Çeşitleri)",
+              "İrmik Helvası",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-24": {
+          "date": "24 Aralık 2026, Perşembe",
+          "sabah": {
+            "date": "24 Aralık 2026, Perşembe",
+            "items": [
+              "Haşlanmış Yumurta + Domates, Salatalık",
+              "Patates Kroket",
+              "Peynirli / Ispanaklı Börek",
+              "Kaşar Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "24 Aralık 2026, Perşembe",
+            "items": [
+              "Yayla Çorbası / Mahluta Çorbası",
+              "Hamburger / Ispanak Graten",
+              "Patates Kızartması + Ketçap + Mayonez",
+              "Ayran / Meyve Suyu",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-25": {
+          "date": "25 Aralık 2026, Cuma",
+          "sabah": {
+            "date": "25 Aralık 2026, Cuma",
+            "items": [
+              "Sade Omlet",
+              "Tepsi Kumpir",
+              "Sade Poğaça + Bal + Tereyağı",
+              "Ezine Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "25 Aralık 2026, Cuma",
+            "items": [
+              "Düğün Çorbası / Çeşmi Nigar Çorbası",
+              "Kuru Fasulye / İmam Bayıldı",
+              "Şehriyeli Pirinç Pilavı",
+              "Turşu",
+              "Kalburabastı",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-26": {
+          "date": "26 Aralık 2026, Cumartesi",
+          "sabah": {
+            "date": "26 Aralık 2026, Cumartesi",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Mevsim Sebzeleri Söğüş",
+              "Pankek + Sürülebilir Çikolata",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "26 Aralık 2026, Cumartesi",
+            "items": [
+              "Ezogelin Çorbası / Sebze Çorbası",
+              "Lavaşta Tavuk Tantuni / Bezelye Yemeği",
+              "Spagetti Napoliten",
+              "Ayran",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-27": {
+          "date": "27 Aralık 2026, Pazar",
+          "sabah": {
+            "date": "27 Aralık 2026, Pazar",
+            "items": [
+              "Peynirli Omlet",
+              "Patates Salatası",
+              "Çikolatalı Milföy Börek",
+              "Kaşar Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "895 kcal"
+          },
+          "aksam": {
+            "date": "27 Aralık 2026, Pazar",
+            "items": [
+              "Kremalı Mantar Çorbası / Şafak Çorbası",
+              "Çökertme Kebabı / Tavuk Külbastı + Garnitür / Taze Fasulye Yemeği",
+              "Salçalı Bulgur Pilavı",
+              "Lahana Havuç Salata",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-28": {
+          "date": "28 Aralık 2026, Pazartesi",
+          "sabah": {
+            "date": "28 Aralık 2026, Pazartesi",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Sosis Kızartması",
+              "Dereotlu Poğaça",
+              "Çeçil Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "28 Aralık 2026, Pazartesi",
+            "items": [
+              "Mercimek Çorbası / Yayla Çorbası",
+              "Hamburger / Ispanak Yemeği + Yoğurt",
+              "Patates Kızartması + Ketçap + Mayonez",
+              "Ayran / Meyve Suyu",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-29": {
+          "date": "29 Aralık 2026, Salı",
+          "sabah": {
+            "date": "29 Aralık 2026, Salı",
+            "items": [
+              "Sucuklu Omlet",
+              "Patates Kavurması",
+              "Basma Pide",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "650-850 kcal"
+          },
+          "aksam": {
+            "date": "29 Aralık 2026, Salı",
+            "items": [
+              "Salçalı Şehriye Çorbası / Düğün Çorbası",
+              "Nohut Yemeği / Karnabahar Kızartması + Yoğurt",
+              "Şehriyeli Pirinç Pilavı",
+              "Cevizli Baklava",
+              "Turşu",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-30": {
+          "date": "30 Aralık 2026, Çarşamba",
+          "sabah": {
+            "date": "30 Aralık 2026, Çarşamba",
+            "items": [
+              "Haşlanmış Yumurta",
+              "Salçalı Sosis",
+              "Karışık Pizza",
+              "Labne Peyniri",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "702 kcal"
+          },
+          "aksam": {
+            "date": "30 Aralık 2026, Çarşamba",
+            "items": [
+              "Köz Biber Çorbası / Tarhana Çorbası",
+              "Galeta Unlu Tavuk + Garnitür / Sebze Graten",
+              "Salçalı Makarna",
+              "Çoban Salata",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1100-1500 kcal"
+          }
+        },
+        "2026-12-31": {
+          "date": "31 Aralık 2026, Perşembe",
+          "sabah": {
+            "date": "31 Aralık 2026, Perşembe",
+            "items": [
+              "Kaşarlı Omlet",
+              "Patates Kızartması",
+              "Peynirli / Ispanaklı Börek",
+              "Beyaz Peynir",
+              "Siyah / Yeşil Zeytin",
+              "500 ml Su",
+              "Çeyrek Ekmek"
+            ],
+            "calories": "1068 kcal"
+          },
+          "aksam": {
+            "date": "31 Aralık 2026, Perşembe",
+            "items": [
+              "Ezogelin Çorbası / Kremalı Mantar Çorbası",
+              "Lavaşta Et Fajita / Biber Dolma + Yoğurt",
+              "Sebzeli Bulgur Pilavı",
+              "Kremalı Çikolatalı Pasta",
               "500 ml Su",
               "Çeyrek Ekmek"
             ],

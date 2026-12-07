@@ -1,494 +1,385 @@
-"""
-Çanakkale sayfası için dış veri toplayıcı.
-Bağımlılıklar: requests, beautifulsoup4
-Çıktılar:
-- data/links.json
-- data/yemek.json
-"""
+"""Çanakkale otobüs hatlarını ve yemek menülerini JSON olarak günceller."""
 
-import json
-import os
 import argparse
 from calendar import monthrange
-from datetime import datetime
+from datetime import date, datetime, timedelta
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+from statistics import median
+from tempfile import NamedTemporaryFile
+from unicodedata import normalize
+from urllib.parse import unquote, urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
 
 ISTANBUL_TZ = ZoneInfo("Europe/Istanbul")
-
-BUS_URL = "https://ulasim.canakkale.bel.tr/rehber/hatlar-otobus-saatleri/"
+BUS_URL = "https://ulasim.canakkale.bel.tr/hatlar"
 OSEM_URL = "https://yemek.comu.edu.tr/"
+OSEM_MONTHLY_URL = "https://sks.comu.edu.tr/tr/sayfa/yemek-listesi-65.html"
 KYK_URL = "https://yurtmenu.net/canakkale"
+BUS_FILE = Path("data/links.json")
+MEAL_FILE = Path("data/yemek.json")
+BUS_DAYS = {"hafta içi": "haftaici", "hafta sonu": "haftasonu"}
+KYK_MEALS = {"sabah": "breakfast", "aksam": "dinner"}
 
-CATEGORY_KEYWORDS = {
-    "haftaici": ["hafta i", "haftai", "weekday"],
-    "haftasonu": ["hafta s", "haftason", "weekend"],
-    "arefe": ["arefe"],
-    "bayram": ["bayram"],
-}
-
-TR_MONTHS = [
-    "Ocak",
-    "Şubat",
-    "Mart",
-    "Nisan",
-    "Mayıs",
-    "Haziran",
-    "Temmuz",
-    "Ağustos",
-    "Eylül",
-    "Ekim",
-    "Kasım",
-    "Aralık",
-]
-
-TR_WEEKDAYS = [
-    "Pazartesi",
-    "Salı",
-    "Çarşamba",
-    "Perşembe",
-    "Cuma",
-    "Cumartesi",
-    "Pazar",
-]
+TR_MONTHS = (
+    "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos",
+    "Eylül", "Ekim", "Kasım", "Aralık",
+)
+TR_WEEKDAYS = (
+    "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar",
+)
+MONTH_NUMBERS = {name.casefold(): i for i, name in enumerate(TR_MONTHS, 1)}
 
 
 def normalize_text(text: str) -> str:
     return " ".join(text.split())
 
 
-def fetch_html(url: str) -> str:
-    headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/122.0.0.0 Safari/537.36"
-        )
-    }
-    response = requests.get(url, headers=headers, timeout=30)
+def fetch(url: str) -> requests.Response:
+    response = requests.get(url, timeout=(8, 20))
     response.raise_for_status()
-    return response.text
+    return response
 
 
-def categorize(text: str) -> str:
-    lower = text.lower()
-    for category, keywords in CATEGORY_KEYWORDS.items():
-        for keyword in keywords:
-            if keyword in lower:
-                return category
-    return "diger"
+def fetch_html(url: str) -> str:
+    return fetch(url).text
 
 
-def write_json_if_changed(path: str, payload: dict) -> bool:
-    old_payload = None
-    if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as file:
-            old_payload = json.load(file)
-
-    if payload == old_payload:
-        return False
-
-    with open(path, "w", encoding="utf-8") as file:
-        json.dump(payload, file, ensure_ascii=False, indent=2)
-        file.write("\n")
-
-    return True
+def read_json(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def format_tr_date(date_value: datetime) -> str:
-    weekday = TR_WEEKDAYS[date_value.weekday()]
-    month = TR_MONTHS[date_value.month - 1]
-    return f"{date_value.day} {month} {date_value.year}, {weekday}"
+def write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    file = NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False)
+    temp_path = Path(file.name)
+    try:
+        with file:
+            json.dump(payload, file, ensure_ascii=False, indent=2)
+            file.write("\n")
+        temp_path.replace(path)
+    finally:
+        temp_path.unlink(missing_ok=True)
+    print(f"{path} güncellendi.")
 
 
-def parse_tr_menu_date(date_text: str) -> str:
-    """`Pazartesi, 13 Nisan 2026` formatını ISO tarihe çevirir."""
-    cleaned = normalize_text(date_text).replace(",", " ")
-    parts = cleaned.split()
-    if len(parts) < 4:
-        return ""
-
-    # Örn: Pazartesi 13 Nisan 2026
-    day_part = parts[1]
-    month_part = parts[2]
-    year_part = parts[3]
-
-    if not day_part.isdigit() or not year_part.isdigit():
-        return ""
-
-    month_index = -1
-    for idx, month_name in enumerate(TR_MONTHS, start=1):
-        if month_name.lower() == month_part.lower():
-            month_index = idx
-            break
-
-    if month_index == -1:
-        return ""
-
-    return f"{int(year_part):04d}-{month_index:02d}-{int(day_part):02d}"
+def format_tr_date(day: date) -> str:
+    return f"{day.day} {TR_MONTHS[day.month - 1]} {day.year}, {TR_WEEKDAYS[day.weekday()]}"
 
 
-def current_month_dates() -> list[str]:
-    now = datetime.now(ISTANBUL_TZ)
-    year = now.year
-    month = now.month
-    last_day = monthrange(year, month)[1]
-    return [f"{year:04d}-{month:02d}-{day:02d}" for day in range(1, last_day + 1)]
+def parse_tr_menu_date(text: str) -> date:
+    match = re.search(r"\b(\d{1,2})\s+([^\s,]+)\s+(\d{4})\b", text)
+    if match:
+        day, month, year = match.groups()
+        if month.casefold() in MONTH_NUMBERS:
+            return date(int(year), MONTH_NUMBERS[month.casefold()], int(day))
+    raise ValueError(f"Menü tarihi okunamadı: {text}")
 
 
-def extract_balanced_block(text: str, marker: str, open_char: str = "{", close_char: str = "}") -> str:
-    start = text.find(marker)
-    if start == -1:
-        raise ValueError(f"Marker bulunamadı: {marker}")
-
-    open_index = text.find(open_char, start)
-    if open_index == -1:
-        raise ValueError(f"Açılış karakteri bulunamadı: {marker}")
-
-    depth = 0
-    string_delimiter = None
-    escape_next = False
-
-    for index in range(open_index, len(text)):
-        char = text[index]
-
-        if string_delimiter is not None:
-            if escape_next:
-                escape_next = False
-            elif char == "\\":
-                escape_next = True
-            elif char == string_delimiter:
-                string_delimiter = None
-            continue
-
-        if char in ('"', "'"):
-            string_delimiter = char
-            continue
-
-        if char == open_char:
-            depth += 1
-        elif char == close_char:
-            depth -= 1
-            if depth == 0:
-                return text[open_index : index + 1]
-
-    raise ValueError(f"Denge blok çıkarılamadı: {marker}")
-
-
-def scrape_bus_links() -> dict:
-    html = fetch_html(BUS_URL)
+def parse_bus_routes(html: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
+    routes = {}
+    for link in soup.select("main a[href]"):
+        url = urlsplit(urljoin(BUS_URL, link["href"]))
+        if (url.scheme, url.netloc) != ("https", urlsplit(BUS_URL).netloc):
+            continue
+        if not re.fullmatch(r"/hatlar/[a-z0-9-]+/?", url.path):
+            continue
 
-    result = {
-        "haftaici": [],
-        "haftasonu": [],
-        "arefe": [],
-        "bayram": [],
-        "diger": [],
+        paragraphs = link.find_all("p")
+        badges = link.find_all("span")
+        if not paragraphs or not badges:
+            continue
+        code = normalize_text(badges[0].get_text(" ", strip=True))
+        name = normalize_text(paragraphs[0].get_text(" ", strip=True))
+        if not code or not name:
+            continue
+        days = []
+        for badge in badges[1:]:
+            day_label = normalize_text(badge.get_text(" ", strip=True)).casefold().replace("\u0307", "")
+            if day_label in BUS_DAYS:
+                days.append(BUS_DAYS[day_label])
+        routes[url.path.rstrip("/")] = {
+            "code": code,
+            "name": name,
+            "stops": normalize_text(paragraphs[1].get_text(" ", strip=True)) if len(paragraphs) > 1 else "",
+            "days": days,
+            "url": url.geturl(),
+        }
+    if not routes:
+        raise ValueError("Belediye sayfasında otobüs hattı bulunamadı.")
+    return list(routes.values())
+
+
+def parse_osem_menu(html: str) -> dict:
+    script_data = re.search(r"\bwindow\.foods\s*=\s*", html)
+    if script_data:
+        entries, _ = json.JSONDecoder().raw_decode(html, script_data.end())
+    else:
+        legacy_data = re.search(r"\blet\s+response\s*=\s*", html)
+        if not legacy_data:
+            raise ValueError("ÇOMÜ menü verisi bulunamadı.")
+        response, _ = json.JSONDecoder().raw_decode(html, legacy_data.end())
+        entries = response["data"]
+
+    if not isinstance(entries, list):
+        raise ValueError("ÇOMÜ menü listesi okunamadı.")
+
+    days = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("foodName"), list):
+            continue
+        try:
+            day = datetime.fromisoformat(entry.get("startDate", "")).date()
+        except (TypeError, ValueError):
+            continue
+        items = [normalize_text(item) for item in entry.get("foodName", []) if isinstance(item, str) and item.strip()]
+        if items:
+            days[day.isoformat()] = {"date": format_tr_date(day), "items": items}
+    if not days:
+        raise ValueError("ÇOMÜ kaynağında tarihli yemek kaydı bulunamadı.")
+    return days
+
+
+def find_osem_pdf(html: str, today: date) -> str:
+    soup = BeautifulSoup(html, "html.parser")
+    month = TR_MONTHS[today.month - 1]
+    month_key = normalize("NFKD", month.replace("ı", "i")).encode("ascii", "ignore").decode().lower()
+    for link in soup.select("a[href]"):
+        url = urlsplit(urljoin(OSEM_MONTHLY_URL, link["href"]))
+        if (url.scheme, url.hostname) != ("https", "cdn.comu.edu.tr"):
+            continue
+        path = unquote(url.path)
+        if not path.casefold().endswith(".pdf") or "/cms/sks/files/" not in path:
+            continue
+        name = path.replace("ı", "i").replace("İ", "I")
+        name = normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+        if re.search(rf"(?<![a-z]){month_key}[-_ ]+{today.year}(?!\d)", name) and "vegan" not in name:
+            return url.geturl()
+    raise ValueError(f"{month} {today.year} için ÇOMÜ aylık menü PDF’si bulunamadı.")
+
+
+def parse_osem_pdf(content: bytes, today: date) -> dict:
+    import pdfplumber
+    from pdfminer.pdfexceptions import PDFException
+
+    menus = {}
+    last_day = monthrange(today.year, today.month)[1]
+    try:
+        with pdfplumber.open(BytesIO(content)) as pdf:
+            for page in pdf.pages:
+                date_words = [
+                    word for word in page.extract_words()
+                    if re.fullmatch(r"\d{2}\.\d{2}\.\d{4}", word["text"])
+                ]
+                rows = pdfplumber.utils.cluster_objects(date_words, "top", tolerance=6)
+                tops = [min(word["top"] for word in row) for row in rows]
+                gaps = [next_top - top for top, next_top in zip(tops, tops[1:])]
+                row_height = median(gaps) if gaps else page.height
+                for index, row in enumerate(rows):
+                    row = sorted(row, key=lambda word: word["x0"])
+                    centers = [(word["x0"] + word["x1"]) / 2 for word in row]
+                    edges = [page.bbox[0], *[(a + b) / 2 for a, b in zip(centers, centers[1:])], page.bbox[2]]
+                    bottom = tops[index + 1] if index + 1 < len(tops) else min(tops[index] + row_height, page.bbox[3])
+                    for column, word in enumerate(row):
+                        day = datetime.strptime(word["text"], "%d.%m.%Y").date()
+                        if (day.year, day.month) != (today.year, today.month):
+                            continue
+                        cell = page.crop((edges[column], word["bottom"] + 1, edges[column + 1], bottom))
+                        text = normalize_text(cell.extract_text())
+                        # Kalori parantezleri, aynı kutudaki yemekleri ayırır.
+                        start = 0
+                        items = []
+                        for calorie in re.finditer(r"\(\s*\d+(?:[.,]\d+)?\s*\)", text):
+                            item = text[start:calorie.end()].strip()
+                            if any(character.isalpha() for character in item):
+                                items.append(item)
+                            start = calorie.end()
+                        if items:
+                            menus[day.isoformat()] = {"date": format_tr_date(day), "items": items}
+    except PDFException as error:
+        raise ValueError("ÇOMÜ aylık menü PDF’si okunamadı.") from error
+
+    # Geçerli bir aylık dosyada ayın her iki ucunda da yemek kaydı beklenir.
+    if not menus or int(min(menus)[-2:]) > 7 or int(max(menus)[-2:]) < last_day - 6:
+        raise ValueError("ÇOMÜ PDF’sinde ayın tamamına yayılan menüler bulunamadı.")
+    return menus
+
+
+def scrape_osem_menu(today: date) -> tuple[dict, str, bool]:
+    url = OSEM_URL
+    monthly_days = {}
+    try:
+        pdf_url = find_osem_pdf(fetch_html(OSEM_MONTHLY_URL), today)
+        monthly_days = parse_osem_pdf(fetch(pdf_url).content, today)
+        url = pdf_url
+    except (requests.RequestException, ValueError) as error:
+        print(f"Uyarı: ÖSEM aylık menüsü alınamadı ({error}).")
+
+    try:
+        daily = parse_osem_menu(fetch_html(OSEM_URL))
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        if not monthly_days:
+            raise
+        daily = {}
+        print("Uyarı: ÖSEM günlük sayfası okunamadı. Aylık PDF kullanılıyor.")
+
+    return {**monthly_days, **daily}, url, bool(monthly_days)
+
+
+def parse_kyk_day(html: str, day: date) -> dict | None:
+    soup = BeautifulSoup(html, "html.parser")
+    date_tag = soup.select_one("#menu-date")
+    if not date_tag or parse_tr_menu_date(date_tag.get_text(" ", strip=True)) != day:
+        raise ValueError("Yurt Menü istenen tarihi döndürmedi.")
+
+    date_text = format_tr_date(day)
+    result = {"date": date_text}
+    for key, meal_id in KYK_MEALS.items():
+        menu = soup.select_one(f"#{meal_id}-menu")
+        if not menu:
+            raise ValueError(f"Yurt Menü öğün listesi okunamadı: {meal_id}")
+        items = [normalize_text(item.get_text(" ", strip=True)) for item in menu.select(".menu-item-name")]
+        menu_text = normalize_text(menu.get_text(" ", strip=True)).casefold()
+        if not items and menu_text and not menu_text.startswith("veri yok"):
+            raise ValueError(f"Yurt Menü öğün biçimi okunamadı: {meal_id}")
+        items = [item for item in items if item and not item.casefold().startswith("veri yok")]
+        calories = soup.select_one(f"#{meal_id}-card .menu-card-meta")
+        result[key] = {
+            "date": date_text,
+            "items": items,
+            "calories": normalize_text(calories.get_text(" ", strip=True)) if calories and items else "",
+        }
+
+    if any(result[key]["items"] for key in KYK_MEALS):
+        return result
+    return None
+
+
+def month_dates(today: date) -> list[date]:
+    return [today.replace(day=number) for number in range(1, monthrange(today.year, today.month)[1] + 1)]
+
+
+def has_kyk_meals(menu: dict) -> bool:
+    return all(menu.get(key, {}).get("items") for key in KYK_MEALS)
+
+
+def scrape_kyk_menu(today: date, saved_days: dict, force: bool = False) -> dict:
+    days = saved_days.copy()
+    failures = 0
+    for day in month_dates(today):
+        iso = day.isoformat()
+        saved = days.get(iso, {})
+        if not force and has_kyk_meals(saved):
+            continue
+        try:
+            menu = parse_kyk_day(fetch_html(f"{KYK_URL}?date={iso}"), day)
+        except (requests.RequestException, ValueError) as error:
+            print(f"Uyarı: KYK {iso} güncellenemedi ({error}).")
+            failures += 1
+            if failures == 3 and days == saved_days:
+                raise ValueError("Yurt Menü’den art arda geçerli kayıt alınamadı.") from error
+            continue
+        failures = 0
+        if menu:
+            if not force:
+                for key in KYK_MEALS:
+                    if not menu[key]["items"] and saved.get(key, {}).get("items"):
+                        menu[key] = saved[key]
+            days[iso] = menu
+        elif force:
+            days.pop(iso, None)
+    return days
+
+
+def menu_source(url: str, today: date, days: dict, kyk: bool = False, complete: bool = False) -> dict:
+    # Güncel ay ve önceki iki ayı arşivde tut.
+    previous_month_end = today.replace(day=1) - timedelta(days=1)
+    archive_start = (previous_month_end.replace(day=1) - timedelta(days=1)).replace(day=1)
+    days = {day: days[day] for day in sorted(days) if day >= archive_start.isoformat()}
+    current = days.get(today.isoformat(), {})
+    if kyk:
+        snapshot = {
+            key: current.get(key, {"date": "", "items": [], "calories": ""})
+            for key in KYK_MEALS
+        }
+    else:
+        snapshot = {"items": current.get("items", [])}
+
+    return {
+        "sourceUrl": url,
+        "date": current.get("date", ""),
+        **snapshot,
+        "monthly": {"yearMonth": today.isoformat()[:7], "complete": complete, "days": days},
     }
 
-    for tag in soup.find_all("a", href=True):
-        href = tag["href"]
-        if not href.lower().endswith(".pdf"):
-            continue
 
-        if href.startswith("//"):
-            href = "https:" + href
-        elif href.startswith("/"):
-            href = "https://ulasim.canakkale.bel.tr" + href
-
-        link_text = normalize_text(tag.get_text(separator=" ", strip=True))
-        if not link_text:
-            link_text = os.path.basename(href)
-
-        category = categorize(link_text)
-        existing_urls = {item["url"] for item in result[category]}
-        if href not in existing_urls:
-            result[category].append({"label": link_text, "url": href})
-
-    return result
-
-
-def scrape_osem_menu() -> dict:
-    html = fetch_html(OSEM_URL)
-    response_block = extract_balanced_block(html, "let response =")
-    response = json.loads(response_block)
-
-    today = datetime.now(ISTANBUL_TZ).date().isoformat()
-    by_date = {}
-
-    for entry in response.get("data", []):
-        start_date_raw = str(entry.get("startDate", ""))
-        if not start_date_raw:
+def update_meals(now: datetime, force: bool = False) -> None:
+    today = now.date()
+    existing = read_json(MEAL_FILE)
+    payload = {key: existing[key] for key in ("osem", "kyk") if key in existing}
+    failures = 0
+    for key, url in (("osem", OSEM_URL), ("kyk", KYK_URL)):
+        saved = payload.get(key, {})
+        monthly = saved.get("monthly", {})
+        saved_days = monthly.get("days", {})
+        if key == "osem":
+            complete = monthly.get("yearMonth") == today.isoformat()[:7] and monthly.get("complete") is True
+        else:
+            complete = all(has_kyk_meals(saved_days.get(day.isoformat(), {})) for day in month_dates(today))
+        if complete and not force:
+            print(f"{key.upper()} bu ay için hazır.")
             continue
 
         try:
-            start_dt = datetime.strptime(start_date_raw, "%Y-%m-%d %H:%M:%S")
-        except ValueError:
-            continue
+            if key == "osem":
+                new_days, source_url, monthly_pdf_found = scrape_osem_menu(today)
+                days = {**saved_days, **new_days}
+                if monthly_pdf_found or not complete:
+                    url = source_url
+                else:
+                    url = saved["sourceUrl"]
+                complete = complete or monthly_pdf_found
+            else:
+                days = scrape_kyk_menu(today, saved_days, force=force)
+                complete = all(has_kyk_meals(days.get(day.isoformat(), {})) for day in month_dates(today))
+            payload[key] = menu_source(url, today, days, kyk=key == "kyk", complete=complete)
+            print(f"{key.upper()} aylık menüsü {'hazır' if complete else 'kısmen alındı veya henüz yayımlanmadı'}.")
+        except (requests.RequestException, ValueError, KeyError, TypeError) as error:
+            failures += 1
+            print(f"Uyarı: {key.upper()} kaynağı güncellenemedi ({error}).")
 
-        iso_date = start_dt.date().isoformat()
-        items = [normalize_text(item) for item in entry.get("foodName", []) if normalize_text(item)]
-        by_date[iso_date] = {
-            "date": format_tr_date(start_dt),
-            "items": items,
-        }
+    if failures == 2:
+        raise SystemExit("Her iki yemek kaynağı da okunamadı. Kayıtlı menüler korundu.")
 
-    selected = by_date.get(today)
-    if selected is None and by_date:
-        selected = by_date[sorted(by_date.keys())[0]]
-    if selected is None:
-        selected = {"date": "", "items": []}
-
-    return {
-        "sourceUrl": OSEM_URL,
-        "date": selected.get("date", ""),
-        "items": selected.get("items", []),
-        "monthly": {
-            "yearMonth": today[:7],
-            "days": by_date,
-        },
-    }
+    if payload != {key: value for key, value in existing.items() if key != "generatedAt"}:
+        write_json(MEAL_FILE, {"generatedAt": now.isoformat(), **payload})
+    else:
+        print("Yemek menülerinde değişiklik yok.")
 
 
-def scrape_kyk_menu() -> dict:
-    # Check if we already have valid data for this month
-    today = datetime.now(ISTANBUL_TZ).date().isoformat()
-    current_month = today[:7]
-    try:
-        if os.path.exists("data/yemek.json"):
-            with open("data/yemek.json", "r", encoding="utf-8") as f:
-                existing = json.load(f)
-                kyk_data = existing.get("kyk", {})
-                existing_month = kyk_data.get("monthly", {}).get("yearMonth")
-                existing_days = kyk_data.get("monthly", {}).get("days", {})
-                
-                # Eğer bu aya ait veri varsa ve 15 günden fazlaysa (aylık liste tam çekilmişse)
-                if existing_month == current_month and len(existing_days) > 15:
-                    print("Bu ayin KYK verisi zaten kayitli, tekrar cekilmiyor.")
-                    # Mevcut veriyi sadece güncelleyip dön, network isteği atma
-                    selected = existing_days.get(today)
-                    if not selected and existing_days:
-                        selected = existing_days[sorted(existing_days.keys())[0]]
-                    if not selected:
-                        selected = {"date": "", "sabah": {"date": "", "items": [], "calories": ""}, "aksam": {"date": "", "items": [], "calories": ""}}
-                    
-                    # Mevcut veriyi döndürüyoruz
-                    kyk_data["date"] = selected.get("date", "")
-                    kyk_data["sabah"] = selected.get("sabah", {"date": "", "items": [], "calories": ""})
-                    kyk_data["aksam"] = selected.get("aksam", {"date": "", "items": [], "calories": ""})
-                    return kyk_data
-    except Exception as e:
-        print("Mevcut KYK verisi kontrol edilirken hata:", e)
-
-    def read_meal_from_soup(soup: BeautifulSoup, meal_id: str) -> dict:
-        meal_card = soup.select_one(f"article#{meal_id}-card")
-        meal_menu = soup.select_one(f"#{meal_id}-menu")
-
-        items = []
-        if meal_menu:
-            items = [
-                normalize_text(item.get_text(" ", strip=True))
-                for item in meal_menu.select(".menu-item-name")
-            ]
-            items = [item for item in items if item]
-
-        calories = ""
-        if meal_card:
-            calorie_tag = meal_card.select_one(".menu-card-meta")
-            if calorie_tag:
-                calories = normalize_text(calorie_tag.get_text(" ", strip=True))
-
-        return {
-            "items": items,
-            "calories": calories,
-        }
-
-    monthly_days = {}
-    today = datetime.now(ISTANBUL_TZ).date().isoformat()
-    
-    fallback_urls = [
-        KYK_URL,
-        "https://kykyemek.com/",
-        "https://kykyemekliste.com/"
-    ]
-    
-    # Try fetching from the primary URL first
-    # If the response contains "veri yok", we use fallback from kykyemek.com
-    
-    try:
-        html = fetch_html("https://kykyemek.com/")
-        soup = BeautifulSoup(html, "html.parser")
-        
-        # 1. Parse kykyemek.com globally
-        # We know breakfast is followed by "Akşam Yemeği" div
-        sabah_data = {}
-        aksam_data = {}
-        
-        is_dinner = False
-        current_date_text = None
-        items = []
-        
-        # We look through all paragraphs and divs
-        for tag in soup.find_all(["p", "div"]):
-            text = tag.text.strip()
-            if not text: continue
-            
-            if "Akşam Yemeği" in text:
-                is_dinner = True
-                current_date_text = None
-                items = []
-                continue
-                
-            # Date check
-            is_date = False
-            for m in TR_MONTHS:
-                if m in text and "2026" in text:
-                    is_date = True
-                    break
-                    
-            if is_date and tag.name == "p":
-                if current_date_text:
-                    if is_dinner:
-                        aksam_data[current_date_text] = items
-                    else:
-                        sabah_data[current_date_text] = items
-                current_date_text = text
-                items = []
-            elif tag.name == "p":
-                if current_date_text and "kalori" not in text.lower() and len(text) > 2:
-                    if text not in items:  # avoid duplicates
-                        items.append(text)
-                elif current_date_text and "kalori" in text.lower():
-                    if is_dinner:
-                        aksam_data[current_date_text] = items
-                    else:
-                        sabah_data[current_date_text] = items
-                    current_date_text = None
-                    items = []
-        
-        # Convert fetched data to monthly_days format
-        for date_text, sabah_items in sabah_data.items():
-            parsed_iso = parse_tr_menu_date(date_text)
-            if not parsed_iso: continue
-            
-            aksam_items = aksam_data.get(date_text, [])
-            
-            monthly_days[parsed_iso] = {
-                "date": date_text,
-                "sabah": {
-                    "date": date_text,
-                    "items": sabah_items,
-                    "calories": ""
-                },
-                "aksam": {
-                    "date": date_text,
-                    "items": aksam_items,
-                    "calories": ""
-                }
-            }
-            
-    except Exception as e:
-        print("Fallback fetch error:", e)
-
-    # Use primary source yurtmenu.net per day to override if it actually has data
-    for iso_date in current_month_dates():
-        html = fetch_html(f"{KYK_URL}?date={iso_date}")
-        soup = BeautifulSoup(html, "html.parser")
-
-        date_tag = soup.select_one("#menu-date")
-        date_text = normalize_text(date_tag.get_text(" ", strip=True)) if date_tag else ""
-        parsed_iso = parse_tr_menu_date(date_text) or iso_date
-
-        breakfast = read_meal_from_soup(soup, "breakfast")
-        dinner = read_meal_from_soup(soup, "dinner")
-        
-        # Sadece "Veri yok" boşluğu değilse üzerine yaz
-        has_primary_data = False
-        if breakfast["items"] and "Veri yok" not in breakfast["items"][0]:
-            has_primary_data = True
-            
-        if has_primary_data:
-            monthly_days[parsed_iso] = {
-                "date": date_text,
-                "sabah": {
-                    "date": date_text,
-                    "items": breakfast["items"],
-                    "calories": breakfast["calories"],
-                },
-                "aksam": {
-                    "date": date_text,
-                    "items": dinner["items"],
-                    "calories": dinner["calories"],
-                },
-            }
-
-    selected = monthly_days.get(today)
-    if selected is None and monthly_days:
-        selected = monthly_days[sorted(monthly_days.keys())[0]]
-    if selected is None:
-        selected = {
-            "date": "",
-            "sabah": {"date": "", "items": [], "calories": ""},
-            "aksam": {"date": "", "items": [], "calories": ""},
-        }
-
-    return {
-        "sourceUrl": KYK_URL,
-        "date": selected.get("date", ""),
-        "sabah": {
-            "date": selected.get("sabah", {}).get("date", ""),
-            "items": selected.get("sabah", {}).get("items", []),
-            "calories": selected.get("sabah", {}).get("calories", ""),
-        },
-        "aksam": {
-            "date": selected.get("aksam", {}).get("date", ""),
-            "items": selected.get("aksam", {}).get("items", []),
-            "calories": selected.get("aksam", {}).get("calories", ""),
-        },
-        "monthly": {
-            "yearMonth": today[:7],
-            "days": monthly_days,
-        },
-    }
-
-
-def main(target: str = "all"):
-    os.makedirs("data", exist_ok=True)
-
-    links_changed = False
-    yemek_changed = False
-
+def main(target: str = "all", force: bool = False) -> None:
     if target in ("all", "bus"):
-        links_changed = write_json_if_changed(os.path.join("data", "links.json"), scrape_bus_links())
+        payload = {"routes": parse_bus_routes(fetch_html(BUS_URL))}
+        if payload != read_json(BUS_FILE):
+            write_json(BUS_FILE, payload)
+        else:
+            print("Otobüs hatlarında değişiklik yok.")
 
     if target in ("all", "meal"):
-        yemek_data = {
-            "generatedAt": datetime.now(ISTANBUL_TZ).isoformat(),
-            "osem": scrape_osem_menu(),
-            "kyk": scrape_kyk_menu(),
-        }
-        yemek_changed = write_json_if_changed(os.path.join("data", "yemek.json"), yemek_data)
-
-    if not links_changed and not yemek_changed:
-        print("Değişiklik yok, dosyalar güncellenmedi.")
-        return
-
-    if links_changed:
-        print("data/links.json güncellendi.")
-    if yemek_changed:
-        print("data/yemek.json güncellendi.")
+        update_meals(datetime.now(ISTANBUL_TZ), force=force)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Çanakkale veri toplayıcı")
-    parser.add_argument(
-        "--target",
-        choices=["all", "bus", "meal"],
-        default="all",
-        help="Hangi verinin çekileceği",
-    )
-    args = parser.parse_args()
-    main(args.target)
+    parser.add_argument("--target", choices=("all", "bus", "meal"), default="all")
+    parser.add_argument("--force", action="store_true", help="Kayıtlı aylık menüleri de yeniden kontrol et.")
+    arguments = parser.parse_args()
+    main(arguments.target, arguments.force)

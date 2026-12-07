@@ -1,7 +1,193 @@
 {
-  "haftaici": [],
-  "haftasonu": [],
-  "arefe": [],
-  "bayram": [],
-  "diger": []
+  "routes": [
+    {
+      "code": "OGR1",
+      "name": "KEPEZ-TACETTİN ASLAN OKULU",
+      "stops": "",
+      "days": [],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ogr1"
+    },
+    {
+      "code": "OGR2",
+      "name": "KEPEZ-STADYUM-PİRİREİS CADDESİ-TACETTİN ASLAN OKULU",
+      "stops": "",
+      "days": [],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ogr2"
+    },
+    {
+      "code": "Ç1",
+      "name": "Gazi Meclisi – Terzioğlu Kampüs",
+      "stops": "Gazi Meclisi · Ahmet Piriştina Cad. · Barışkent · Eğitim Fakültesi · İskele · Cuma Pazarı · Atatürk Cad. · Terzioğlu Kampüs",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c1"
+    },
+    {
+      "code": "Ç3",
+      "name": "Eski SSK – Terzioğlu Kampüs",
+      "stops": "Eski SSK · Özlem Kayalı Okulu · Barışkent · Eğitim Fakültesi · İskele · Troya Cad. · Adliye · Sosyal Bilimler · Terzioğlu Kampüs",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c3"
+    },
+    {
+      "code": "Ç3 Ekspres",
+      "name": "Cuma Pazarı – Terzioğlu Kampüs",
+      "stops": "Cuma Pazarı · Troya Cad. · Adliye · Sosyal Bilimler · Terzioğlu Kampüs",
+      "days": [
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c3-ekspres"
+    },
+    {
+      "code": "Ç4 Ekspres",
+      "name": "Bahriye Üçok Caddesi – Terzioğlu Kampüs",
+      "stops": "Şehitler Camii · Eğitim Fakültesi · İskele · Cuma Pazarı · Atatürk Cad. · Terzioğlu Kampüs",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c4-ekspres"
+    },
+    {
+      "code": "Ç5",
+      "name": "Nusrat Yurdu – Esenler",
+      "stops": "Nusrat Yurdu · Ahmet Piriştina Cad. · Gazi Meclisi Cad. · Esenler · Eğitim Fakültesi · Piri Reis Cad. · Tuğsavul Cad. · Atikhisar Cad. · Nusrat Yurdu",
+      "days": [
+        "haftaici"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c5"
+    },
+    {
+      "code": "Ç7",
+      "name": "Gazi Meclisi – Park 17 Evleri",
+      "stops": "Gazi Meclisi · Esenler Muhtarlık · Barışkent · Eğitim Fakültesi · Eski Hastane · Aziziye Cad. · AVM · 960 TOKİ · M.A.E. Devlet Hastanesi · Park 17 Evleri",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c7"
+    },
+    {
+      "code": "Ç8",
+      "name": "Nusrat Yurdu – Terzioğlu Kampüs (Havaalanı)",
+      "stops": "Bursa Cad. · Cezaevi · Stadyum · İskele · Cuma Pazarı · Havaalanı · Adliye · Sosyal Bilimler · Terzioğlu Kampüs",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c8"
+    },
+    {
+      "code": "Ç9",
+      "name": "Otogar – Eski Hastane",
+      "stops": "Otogar · Cezaevi · Stadyum · Eski Hastane",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c9"
+    },
+    {
+      "code": "Ç10",
+      "name": "Nusrat Yurdu – Terzioğlu Kampüs (Çevre Yolu)",
+      "stops": "Bursa Cad. · Çevre Yolu · Adliye · Sosyal Bilimler · Terzioğlu Kampüs",
+      "days": [
+        "haftaici"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c10"
+    },
+    {
+      "code": "Ç960",
+      "name": "Park 17 Evleri – Balıkesir Caddesi",
+      "stops": "Park 17 Evleri · M.A.E. Devlet Hastanesi · 960 TOKİ · Atatürk Cad. · Belediye · Stadyum · Cezaevi · Balıkesir Cad.",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c960"
+    },
+    {
+      "code": "ÇT3",
+      "name": "Gazi Meclisi – M.A.E. Devlet Hastanesi",
+      "stops": "Gazi Meclisi · Ahmet Piriştina Cad. · Barışkent · Eğitim Fakültesi · İskele · Troya Cad. · AVM · 960 TOKİ · M.A.E. Devlet Hastanesi",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct3"
+    },
+    {
+      "code": "ÇT3 Ekspres",
+      "name": "Eski Hastane– M.A.E. Devlet Hastanesi",
+      "stops": "Eski Hastane · İskele · Troya Cad. · AVM · 960 TOKİ · M.A.E. Devlet Hastanesi",
+      "days": [
+        "haftaici"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct3-ekspres"
+    },
+    {
+      "code": "Ç11K",
+      "name": "Kepez – Esenler",
+      "stops": "Eski SSK · Ahmet Piriştina Cad. · Barışkent · Eğitim Fakültesi · İskele · Cuma Pazarı · Atatürk Cad. · Kepez 144 TOKİ · Dardanos Yerleşkesi",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11k"
+    },
+    {
+      "code": "Ç11K Ekspres",
+      "name": "Kepez Ekspres",
+      "stops": "İskele · Cuma Pazarı · Atatürk Cad. · Kepez · Dardanos Yerleşkesi",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11k-ekspres"
+    },
+    {
+      "code": "Ç11G",
+      "name": "Güzelyalı",
+      "stops": "Cuma Pazarı · Atatürk Cad. · Kepez · Kepez Liman · Dardanos · Güzelyalı Belediye Plajı",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11g"
+    },
+    {
+      "code": "Ç11Ç",
+      "name": "Çınarlı",
+      "stops": "Cuma Pazarı · Atatürk Cad. · Kepez · Çınarlı Köyü",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11c"
+    },
+    {
+      "code": "ÇT1",
+      "name": "Kepez 144 TOKİ – Kale Center",
+      "stops": "Kepez 144 TOKİ · Kepez Meydan · Araştırma Hastanesi · Terzioğlu Kampüs · M.A.E. Devlet Hastanesi · Kale Center",
+      "days": [
+        "haftaici",
+        "haftasonu"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct1"
+    },
+    {
+      "code": "ÇT2",
+      "name": "Hüseyin Elbi Yurdu – Kepez 144 TOKİ",
+      "stops": "Hüseyin Elbi Yurdu · Adliye · Kepez 144 TOKİ",
+      "days": [
+        "haftaici"
+      ],
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct2"
+    }
+  ]
 }
