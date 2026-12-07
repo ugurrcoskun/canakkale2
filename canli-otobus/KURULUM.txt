@@ -1,0 +1,24 @@
+Tarifeye göre seferler GitHub Pages'te doğrudan çalışır.
+Günlük otobüs iş akışı belediyenin yayımladığı durak ve tarife verisini tazeler.
+Veri değiştiğinde JSON dosyasını günceller.
+
+Canlı konumu bilgisayarında açmak için proje kökünde çalıştır:
+
+  node canli-otobus/yerel.mjs
+
+Ardından http://127.0.0.1:8767/sayfalar/otobus-saatleri.html#durak-seferleri
+adresinde bir durak seç. Yerel sunucu belediyenin gerçek araç konumlarını iletir.
+
+Canlı konum için belediyenin herkese açık araç verisini ileten Worker'ı yayımla:
+
+  npx wrangler login
+  npx wrangler deploy --config canli-otobus/wrangler.jsonc
+
+Komutları proje kökünde çalıştır. Çıkan https://...workers.dev adresini
+sayfalar/otobus-saatleri.html içindeki durak-seferleri bölümünün
+data-live-endpoint alanına yaz. Proje farklı bir alana taşınırsa Worker'daki
+ALLOWED_ORIGINS listesine yeni site adresinin origin değerini ekle.
+
+Kurulumu kontrol etmek için Worker adresini sonuna /?routes=c1 ekleyerek aç.
+Başarılı yanıt vehicles, unavailable ve updatedAt alanlarını içerir.
+Canlı süreler araç konumu ve belediye tarifesi kullanılarak tahmin edilir.

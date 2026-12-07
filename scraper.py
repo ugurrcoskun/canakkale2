@@ -1,8 +1,9 @@
-"""Çanakkale otobüs hatlarını ve yemek menülerini JSON olarak günceller."""
+"""Çanakkale otobüs çizelgelerini ve yemek menülerini günceller."""
 
 import argparse
 from calendar import monthrange
 from datetime import date, datetime, timedelta
+from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
@@ -22,8 +23,11 @@ OSEM_URL = "https://yemek.comu.edu.tr/"
 OSEM_MONTHLY_URL = "https://sks.comu.edu.tr/tr/sayfa/yemek-listesi-65.html"
 KYK_URL = "https://yurtmenu.net/canakkale"
 BUS_FILE = Path("data/links.json")
+BUS_PDF_DIR = BUS_FILE.parent / "otobus-pdf"
+STOP_FILE = BUS_FILE.parent / "otobus-duraklar.json"
 MEAL_FILE = Path("data/yemek.json")
-BUS_DAYS = {"hafta içi": "haftaici", "hafta sonu": "haftasonu"}
+BUS_DAYS = {"hafta içi": "haftaici", "hafta sonu": "haftasonu", "cuma": "cuma"}
+BUS_PDF_DAYS = {"haftaici": "hafta_ici", "haftasonu": "hafta_sonu", "cuma": "cuma"}
 KYK_MEALS = {"sabah": "breakfast", "aksam": "dinner"}
 
 TR_MONTHS = (
@@ -56,18 +60,21 @@ def read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def write_json(path: Path, payload: dict) -> None:
+def write_file(path: Path, content: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    file = NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False)
+    file = NamedTemporaryFile(dir=path.parent, delete=False)
     temp_path = Path(file.name)
     try:
         with file:
-            json.dump(payload, file, ensure_ascii=False, indent=2)
-            file.write("\n")
+            file.write(content)
         temp_path.replace(path)
     finally:
         temp_path.unlink(missing_ok=True)
     print(f"{path} güncellendi.")
+
+
+def write_json(path: Path, payload: dict) -> None:
+    write_file(path, (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
 
 def format_tr_date(day: date) -> str:
@@ -104,6 +111,7 @@ def parse_bus_routes(html: str) -> list[dict]:
         days = []
         for badge in badges[1:]:
             day_label = normalize_text(badge.get_text(" ", strip=True)).casefold().replace("\u0307", "")
+            day_label = day_label.partition(" (")[0]
             if day_label in BUS_DAYS:
                 days.append(BUS_DAYS[day_label])
         routes[url.path.rstrip("/")] = {
@@ -116,6 +124,120 @@ def parse_bus_routes(html: str) -> list[dict]:
     if not routes:
         raise ValueError("Belediye sayfasında otobüs hattı bulunamadı.")
     return list(routes.values())
+
+
+def bus_pdf_fingerprint(content: bytes) -> str:
+    import pypdfium2
+
+    if not content.startswith(b"%PDF-"):
+        raise ValueError("Yanıt PDF biçiminde değil.")
+
+    # Belediye her istekte üretim zamanını değiştiriyor. Çizelgenin içeriğini karşılaştır.
+    digest = sha256()
+    with pypdfium2.PdfDocument(content) as pdf:
+        if not len(pdf):
+            raise ValueError("Çizelge PDF’si boş.")
+        for page in pdf:
+            text = page.get_textpage()
+            bitmap = page.render(scale=1)
+            try:
+                digest.update(f"{bitmap.width}x{bitmap.height}:".encode())
+                digest.update(bitmap.buffer)
+                digest.update(text.get_text_bounded().encode())
+            finally:
+                bitmap.close()
+                text.close()
+                page.close()
+    return digest.hexdigest()[:16]
+
+
+def fetch_bus(session: requests.Session, url: str) -> requests.Response:
+    try:
+        response = session.get(url, timeout=(8, 20))
+    except (requests.ConnectionError, requests.Timeout):
+        response = session.get(url, timeout=(8, 20))
+    response.raise_for_status()
+    return response
+
+
+def download_bus_pdf(session: requests.Session, url: str) -> bytes | None:
+    try:
+        response = fetch_bus(session, url)
+        origin = urlsplit(response.url)
+        if (origin.scheme, origin.netloc) != ("https", urlsplit(BUS_URL).netloc):
+            raise ValueError("Çizelge belediyenin adresinden gelmedi.")
+        return response.content
+    except (requests.RequestException, ValueError) as error:
+        print(f"Uyarı: {url} alınamadı ({error}).")
+        return None
+
+
+def update_bus() -> None:
+    with requests.Session() as session:
+        routes = parse_bus_routes(fetch_bus(session, BUS_URL).text)
+        cache_bus_pdfs(session, routes)
+
+
+def update_stops() -> None:
+    from transit import collect_network
+
+    routes = read_json(BUS_FILE).get("routes", [])
+    previous = read_json(STOP_FILE)
+    with requests.Session() as session:
+        current = collect_network(routes, lambda url: fetch_bus(session, url), previous)
+    if current == previous:
+        print("Durak tarifelerinde değişiklik yok.")
+    else:
+        content = json.dumps(current, ensure_ascii=False, separators=(",", ":")) + "\n"
+        write_file(STOP_FILE, content.encode("utf-8"))
+
+
+def cache_bus_pdfs(session: requests.Session, routes: list[dict]) -> None:
+    import pypdfium2
+
+    previous = read_json(BUS_FILE)
+    saved_routes = {route["url"]: route for route in previous.get("routes", [])}
+    schedules = []
+    for route in routes:
+        path = urlsplit(route["url"]).path.rstrip("/")
+        route["pdfPreviews"] = {}
+        for day in route["days"]:
+            filename = f"{path.rsplit('/', 1)[-1]}-{day}.pdf"
+            pdf_url = urljoin(BUS_URL, f"{path}/cizelge?gun={BUS_PDF_DAYS[day]}")
+            schedules.append((route, day, filename, pdf_url))
+
+    if not schedules:
+        raise ValueError("Belediye hat listesinde günlü sefer çizelgesi bulunamadı.")
+
+    active_files = set()
+    for route, day, filename, url in schedules:
+        path = BUS_PDF_DIR / filename
+        saved = saved_routes.get(route["url"], {}).get("pdfPreviews", {}).get(day)
+        fingerprint = saved if path.is_file() else None
+        content = download_bus_pdf(session, url)
+        if content is not None:
+            try:
+                updated = bus_pdf_fingerprint(content)
+            except (ValueError, pypdfium2.PdfiumError) as error:
+                print(f"Uyarı: {url} okunamadı ({error}).")
+            else:
+                if updated != fingerprint:
+                    write_file(path, content)
+                fingerprint = updated
+        if fingerprint:
+            route["pdfPreviews"][day] = fingerprint
+            active_files.add(path)
+
+    if not active_files:
+        raise ValueError("Önizleme için geçerli çizelge PDF’si bulunamadı.")
+    payload = {"routes": routes}
+    if payload != previous:
+        write_json(BUS_FILE, payload)
+    else:
+        print("Otobüs hatlarında ve çizelgelerde değişiklik yok.")
+    for stale_pdf in BUS_PDF_DIR.glob("*.pdf"):
+        if stale_pdf not in active_files and re.fullmatch(r"[a-z0-9-]+-(haftaici|haftasonu|cuma)\.pdf", stale_pdf.name):
+            stale_pdf.unlink()
 
 
 def parse_osem_menu(html: str) -> dict:
@@ -367,11 +489,10 @@ def update_meals(now: datetime, force: bool = False) -> None:
 
 def main(target: str = "all", force: bool = False) -> None:
     if target in ("all", "bus"):
-        payload = {"routes": parse_bus_routes(fetch_html(BUS_URL))}
-        if payload != read_json(BUS_FILE):
-            write_json(BUS_FILE, payload)
-        else:
-            print("Otobüs hatlarında değişiklik yok.")
+        update_bus()
+
+    if target in ("all", "stops"):
+        update_stops()
 
     if target in ("all", "meal"):
         update_meals(datetime.now(ISTANBUL_TZ), force=force)
@@ -379,7 +500,7 @@ def main(target: str = "all", force: bool = False) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Çanakkale veri toplayıcı")
-    parser.add_argument("--target", choices=("all", "bus", "meal"), default="all")
+    parser.add_argument("--target", choices=("all", "bus", "meal", "stops"), default="all")
     parser.add_argument("--force", action="store_true", help="Kayıtlı aylık menüleri de yeniden kontrol et.")
     arguments = parser.parse_args()
     main(arguments.target, arguments.force)

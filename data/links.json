@@ -5,14 +5,16 @@
       "name": "KEPEZ-TACETTİN ASLAN OKULU",
       "stops": "",
       "days": [],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/ogr1"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ogr1",
+      "pdfPreviews": {}
     },
     {
       "code": "OGR2",
       "name": "KEPEZ-STADYUM-PİRİREİS CADDESİ-TACETTİN ASLAN OKULU",
       "stops": "",
       "days": [],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/ogr2"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ogr2",
+      "pdfPreviews": {}
     },
     {
       "code": "Ç1",
@@ -22,7 +24,11 @@
         "haftaici",
         "haftasonu"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c1"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c1",
+      "pdfPreviews": {
+        "haftaici": "35f910facc6ab87f",
+        "haftasonu": "99755cde39231333"
+      }
     },
     {
       "code": "Ç3",
@@ -32,16 +38,25 @@
         "haftaici",
         "haftasonu"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c3"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c3",
+      "pdfPreviews": {
+        "haftaici": "d019cffcd93f0188",
+        "haftasonu": "ccd108dac6a776df"
+      }
     },
     {
       "code": "Ç3 Ekspres",
       "name": "Cuma Pazarı – Terzioğlu Kampüs",
       "stops": "Cuma Pazarı · Troya Cad. · Adliye · Sosyal Bilimler · Terzioğlu Kampüs",
       "days": [
+        "haftaici",
         "haftasonu"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c3-ekspres"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c3-ekspres",
+      "pdfPreviews": {
+        "haftaici": "6c7d87ac708ba993",
+        "haftasonu": "cdd240ff550b7602"
+      }
     },
     {
       "code": "Ç4 Ekspres",
@@ -49,9 +64,15 @@
       "stops": "Şehitler Camii · Eğitim Fakültesi · İskele · Cuma Pazarı · Atatürk Cad. · Terzioğlu Kampüs",
       "days": [
         "haftaici",
-        "haftasonu"
+        "haftasonu",
+        "cuma"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c4-ekspres"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c4-ekspres",
+      "pdfPreviews": {
+        "haftaici": "34b4576c378ff7e7",
+        "haftasonu": "991a4df56061c952",
+        "cuma": "86ace3e8ba812152"
+      }
     },
     {
       "code": "Ç5",
@@ -60,7 +81,10 @@
       "days": [
         "haftaici"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c5"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c5",
+      "pdfPreviews": {
+        "haftaici": "9ce82b365b065afc"
+      }
     },
     {
       "code": "Ç7",
@@ -70,7 +94,11 @@
         "haftaici",
         "haftasonu"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c7"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c7",
+      "pdfPreviews": {
+        "haftaici": "c981959fc682247b",
+        "haftasonu": "00b0d5698193751c"
+      }
     },
     {
       "code": "Ç8",
@@ -80,7 +108,11 @@
         "haftaici",
         "haftasonu"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c8"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c8",
+      "pdfPreviews": {
+        "haftaici": "b9a3a5b3ff179c8b",
+        "haftasonu": "8109ad1d070691f6"
+      }
     },
     {
       "code": "Ç9",
@@ -90,7 +122,11 @@
         "haftaici",
         "haftasonu"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c9"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c9",
+      "pdfPreviews": {
+        "haftaici": "0d6f1b08549a11dc",
+        "haftasonu": "06a18549e5fdb2f6"
+      }
     },
     {
       "code": "Ç10",
@@ -99,7 +135,10 @@
       "days": [
         "haftaici"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c10"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c10",
+      "pdfPreviews": {
+        "haftaici": "5a9a87e17ec4c97d"
+      }
     },
     {
       "code": "Ç960",
@@ -109,7 +148,11 @@
         "haftaici",
         "haftasonu"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c960"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c960",
+      "pdfPreviews": {
+        "haftaici": "67f1c0686070af11",
+        "haftasonu": "d5aecccaa0fb57be"
+      }
     },
     {
       "code": "ÇT3",
@@ -119,7 +162,11 @@
         "haftaici",
         "haftasonu"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct3"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct3",
+      "pdfPreviews": {
+        "haftaici": "2fe596ce2aba451e",
+        "haftasonu": "123e70f4cec75e44"
+      }
     },
     {
       "code": "ÇT3 Ekspres",
@@ -128,7 +175,10 @@
       "days": [
         "haftaici"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct3-ekspres"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct3-ekspres",
+      "pdfPreviews": {
+        "haftaici": "ec5eff7847fe3ff9"
+      }
     },
     {
       "code": "Ç11K",
@@ -136,9 +186,15 @@
       "stops": "Eski SSK · Ahmet Piriştina Cad. · Barışkent · Eğitim Fakültesi · İskele · Cuma Pazarı · Atatürk Cad. · Kepez 144 TOKİ · Dardanos Yerleşkesi",
       "days": [
         "haftaici",
-        "haftasonu"
+        "haftasonu",
+        "cuma"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11k"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11k",
+      "pdfPreviews": {
+        "haftaici": "eb8d5830e9bc73a8",
+        "haftasonu": "6899f73d6bdfa691",
+        "cuma": "d4272b9d44333d44"
+      }
     },
     {
       "code": "Ç11K Ekspres",
@@ -146,9 +202,15 @@
       "stops": "İskele · Cuma Pazarı · Atatürk Cad. · Kepez · Dardanos Yerleşkesi",
       "days": [
         "haftaici",
-        "haftasonu"
+        "haftasonu",
+        "cuma"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11k-ekspres"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11k-ekspres",
+      "pdfPreviews": {
+        "haftaici": "a5c4ec0638904c74",
+        "haftasonu": "60d9e6a9c5683aed",
+        "cuma": "8a6a81a92a794a1c"
+      }
     },
     {
       "code": "Ç11G",
@@ -158,7 +220,11 @@
         "haftaici",
         "haftasonu"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11g"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11g",
+      "pdfPreviews": {
+        "haftaici": "24a0d307d491888c",
+        "haftasonu": "3b0b2c60643dc805"
+      }
     },
     {
       "code": "Ç11Ç",
@@ -168,7 +234,11 @@
         "haftaici",
         "haftasonu"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11c"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/c11c",
+      "pdfPreviews": {
+        "haftaici": "cefc3173a5127f82",
+        "haftasonu": "90673db9167560be"
+      }
     },
     {
       "code": "ÇT1",
@@ -178,7 +248,11 @@
         "haftaici",
         "haftasonu"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct1"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct1",
+      "pdfPreviews": {
+        "haftaici": "48d666d6f7feb0c6",
+        "haftasonu": "e9e5c25c5fd3837c"
+      }
     },
     {
       "code": "ÇT2",
@@ -187,7 +261,10 @@
       "days": [
         "haftaici"
       ],
-      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct2"
+      "url": "https://ulasim.canakkale.bel.tr/hatlar/ct2",
+      "pdfPreviews": {
+        "haftaici": "4a150ae803eae4bc"
+      }
     }
   ]
 }

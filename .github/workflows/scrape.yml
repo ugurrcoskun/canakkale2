@@ -29,15 +29,19 @@ jobs:
           python-version: "3.12"
 
       - name: Bağımlılıkları kur
-        run: pip install requests beautifulsoup4
+        run: pip install requests beautifulsoup4 pypdfium2==5.15.2
 
       - name: Otobüs scraper'ı çalıştır
         run: python -B scraper.py --target bus
 
+      - name: Durak tarifelerini güncelle
+        continue-on-error: true
+        run: python -B scraper.py --target stops
+
       - name: Değişiklik var mı kontrol et
         id: check
         run: |
-          if ! git diff --quiet -- data/links.json; then
+          if [ -n "$(git status --porcelain -- data/links.json data/otobus-pdf data/otobus-duraklar.json)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -46,7 +50,8 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/links.json
+          git add -A -- data/links.json data/otobus-pdf
+          if [ -f data/otobus-duraklar.json ]; then git add data/otobus-duraklar.json; fi
           git commit -m "chore: otobüs linkleri güncellendi [$(date -u +'%Y-%m-%d')]"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF"

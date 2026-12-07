@@ -237,3 +237,46 @@ class BusParsingTests(TestCase):
     def test_empty_route_page_cannot_replace_saved_routes(self):
         with self.assertRaisesRegex(ValueError, "otobüs hattı bulunamadı"):
             scraper.parse_bus_routes("<main><a href='/hatlar'>Hatlar</a></main>")
+
+    def test_bus_recognizes_separate_friday_schedules(self):
+        html = """
+        <main><a href="/hatlar/c11k"><span>Ç11K</span><p>Kepez – Esenler</p>
+        <span>Hafta İçi (Pzt–Per)</span><span>Hafta Sonu</span><span>CUMA</span></a></main>
+        """
+        self.assertEqual(scraper.parse_bus_routes(html)[0]["days"], ["haftaici", "haftasonu", "cuma"])
+
+    def test_bus_publishes_pdfs_and_keeps_cached_copies_when_source_fails(self):
+        html = """
+        <main><a href="/hatlar/c1"><span>Ç1</span><p>Kampüs</p>
+        <span>Hafta içi</span><span>Hafta sonu</span></a></main>
+        """
+        with TemporaryDirectory() as directory:
+            file = Path(directory) / "links.json"
+            pdf_dir = Path(directory) / "otobus-pdf"
+            with (
+                patch.object(scraper, "BUS_FILE", file),
+                patch.object(scraper, "BUS_PDF_DIR", pdf_dir),
+                patch.object(scraper, "fetch_bus") as fetch,
+                patch.object(scraper, "download_bus_pdf") as download,
+                patch.object(scraper, "bus_pdf_fingerprint", return_value="abc123def4567890"),
+            ):
+                fetch.return_value.text = html
+                download.return_value = b"original PDF"
+                scraper.update_bus()
+                weekday = pdf_dir / "c1-haftaici.pdf"
+                weekend = pdf_dir / "c1-haftasonu.pdf"
+                first_data = file.read_bytes()
+                previews = json.loads(first_data)["routes"][0]["pdfPreviews"]
+                self.assertEqual(previews, dict.fromkeys(("haftaici", "haftasonu"), "abc123def4567890"))
+                self.assertEqual(weekday.read_bytes(), b"original PDF")
+                self.assertEqual(weekend.read_bytes(), b"original PDF")
+
+                download.side_effect = [None, b"PDF with changed metadata only"]
+                scraper.update_bus()
+                self.assertEqual(file.read_bytes(), first_data)
+                self.assertEqual(weekday.read_bytes(), b"original PDF")
+                self.assertEqual(weekend.read_bytes(), b"original PDF")
+
+    def test_bus_refuses_html_disguised_as_pdf(self):
+        with self.assertRaisesRegex(ValueError, "PDF biçiminde değil"):
+            scraper.bus_pdf_fingerprint("<html>Bulunamadı</html>".encode())

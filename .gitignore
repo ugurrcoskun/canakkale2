@@ -28,3 +28,5 @@ node_modules/
 # Temporaries
 tmp/
 temp/
+__pycache__/
+*.py[cod]

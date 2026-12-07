@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Otobüs Saatleri — Çanakkale</title>
+  <title>Ulaşım — Çanakkale</title>
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
   <style>
     * {
       box-sizing: border-box;
@@ -15,257 +16,1192 @@
       font-family: monospace;
       margin: 0;
       padding: 0;
-      color: black;
+      color: #111;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
 
     .container {
-      max-width: 768px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 14px 14px 32px;
     }
 
-    /* Geri Dön Butonu */
+    /* Üst Bar & Sekmeler */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
     .back-btn {
-      display: inline-block;
-      font-family: monospace;
-      font-size: 1.05em;
-      font-weight: bold;
-      color: black;
+      display: inline-flex;
+      align-items: center;
+      font: bold 0.95rem monospace;
+      color: #111;
       text-decoration: none;
-      background-color: #f0f0f0;
-      border: 2px solid black;
+      background: #f0f0f0;
+      border: 2px solid #111;
       border-radius: 6px;
-      padding: 8px 16px;
-      box-shadow: 2px 2px 0px black;
-      margin-bottom: 18px;
-      transition: all 0.15s ease;
+      padding: 7px 13px;
+      box-shadow: 2px 2px 0 #111;
     }
 
     .back-btn:hover {
-      background-color: #8d9cf4;
-      transform: translate(-1px, -1px);
+      background: #8d9cf4;
     }
 
-    /* Ana Kutu (Retro Brutalist) */
-    .box-container {
-      border: 7px solid black;
-      background-color: #d3d3d3;
-      padding: 24px;
-      margin: 0 auto 30px auto;
-      border-radius: 12px;
-    }
-
-    .box-header {
-      margin-top: 0;
-      margin-bottom: 20px;
-      background-color: #8d9cf4;
-      color: black;
-      padding: 12px;
-      text-align: center;
-      border: 4px solid black;
-      font-size: 1.4em;
-      border-radius: 8px;
-    }
-
-    /* Tab Butonları */
-    .tab-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      justify-content: center;
-    }
-
-    .tab-btn {
-      flex: 1 1 auto;
-      min-width: 100px;
-      font-family: monospace;
-      font-size: 1.05em;
-      font-weight: bold;
-      padding: 10px 16px;
-      border: 3px solid black;
-      border-radius: 8px;
-      background-color: #f0f0f0;
-      color: black;
-      cursor: pointer;
-      text-align: center;
-      box-shadow: 2px 2px 0px black;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      background-color: #e0e0e0;
-      transform: translate(-1px, -1px);
-    }
-
-    .tab-btn.active {
-      background-color: #8d9cf4;
-      color: black;
-    }
-
-    /* PDF Listesi */
-    .pdf-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 18px;
-      min-height: 40px;
-    }
-
-    .pdf-item {
-      font-family: monospace;
-      font-size: 1.05em;
-      font-weight: bold;
-      background-color: #f8f8f8;
-      border: 3px solid black;
-      border-radius: 8px;
-      padding: 10px 16px;
-      color: black;
-      cursor: pointer;
-      text-align: left;
-      box-shadow: 2px 2px 0px black;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .swipe-hint {
+      font: bold 0.8rem monospace;
+      color: #111;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1.5px solid #111;
+      border-radius: 999px;
+      padding: 4px 10px;
       user-select: none;
     }
 
-    .pdf-item:hover {
-      background-color: #e8e8e8;
-      transform: translate(-1px, -1px);
+    .deck-tabs {
+      position: sticky;
+      top: 8px;
+      z-index: 900;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      padding: 6px;
+      margin-bottom: 14px;
+      background: #d3d3d3;
+      border: 4px solid #111;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 #111;
     }
 
-    .pdf-item.active {
-      background-color: #8d9cf4;
-      color: black;
-    }
-
-    .bos-mesaj {
-      font-family: monospace;
-      font-size: 1.05em;
-      color: #333;
+    .deck-tab {
+      min-height: 40px;
+      padding: 7px 4px;
+      border: 2px solid #111;
+      border-radius: 6px;
+      background: #f8f8f8;
+      color: #111;
+      font: bold 0.92rem monospace;
       text-align: center;
+      cursor: pointer;
+      box-shadow: 1.5px 1.5px 0 #111;
+      transition: background-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .deck-tab[aria-selected="true"] {
+      background: #8d9cf4;
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+
+    /* Kaydırılabilir Kart Sahnesi */
+    .box-container {
+      border: 6px solid #111;
+      background: #d3d3d3;
       padding: 16px;
+      border-radius: 12px;
+      box-shadow: 4px 4px 0 #111;
+    }
+
+    .deck-slide {
+      touch-action: pan-y;
+    }
+
+    .deck-slide.anim-next {
+      animation: slideFromRight 0.17s ease-out;
+    }
+
+    .deck-slide.anim-prev {
+      animation: slideFromLeft 0.17s ease-out;
+    }
+
+    @keyframes slideFromRight {
+      from { opacity: 0.45; transform: translateX(22px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideFromLeft {
+      from { opacity: 0.45; transform: translateX(-22px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Ortak Butonlar & Girdiler */
+    .commute-button,
+    .commute-option,
+    .chip-btn,
+    .tab-btn {
+      min-height: 40px;
+      padding: 7px 11px;
+      border: 2px solid #111;
+      border-radius: 6px;
+      background: #f8f8f8;
+      color: #111;
+      box-shadow: 2px 2px 0 #111;
+      font: bold 0.9rem monospace;
+      cursor: pointer;
+    }
+
+    .commute-button[aria-pressed="true"],
+    .commute-option[aria-pressed="true"],
+    .chip-btn[aria-pressed="true"],
+    .tab-btn.active {
+      background: #8d9cf4;
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #111;
+    }
+
+    .chip-btn.is-primary {
+      background: #ffde59;
+    }
+
+    .commute-button:disabled,
+    .chip-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    :focus-visible {
+      outline: 3px solid #343faa;
+      outline-offset: 2px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* ---------------- 1. ROTA (A -> B) ---------------- */
+    .rota-layout {
+      display: grid;
+      gap: 12px;
+    }
+
+    .ab-card {
+      background: #f8f8f8;
+      border: 2.5px solid #111;
+      border-radius: 9px;
+      padding: 8px;
+      box-shadow: 2px 2px 0 #111;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ab-fields {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .ab-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px;
+      border: 2px solid #111;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .ab-row.is-active {
+      background: #eef1ff;
+    }
+
+    .ab-pin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: 2px solid #111;
+      border-radius: 5px;
+      font: 700 0.85rem/1 monospace;
+      flex-shrink: 0;
+    }
+
+    .ab-pin-a { background: #7be09b; }
+    .ab-pin-b { background: #ff9494; }
+
+    .ab-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 32px;
+      border: 0;
+      background: transparent;
+      color: #111;
+      font: bold 0.94rem monospace;
+      padding: 0;
+    }
+
+    .ab-input::placeholder {
+      color: #666;
+      font-weight: normal;
+    }
+
+    .ab-input:focus {
+      outline: none;
+    }
+
+    .ab-clear {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid #111;
+      border-radius: 5px;
+      background: #efefef;
+      color: #111;
+      font: bold 1rem/1 monospace;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ab-swap {
+      width: 42px;
+      height: 70px;
+      border: 2px solid #111;
+      border-radius: 7px;
+      background: #8d9cf4;
+      color: #111;
+      box-shadow: 2px 2px 0 #111;
+      font: bold 1.2rem/1 monospace;
+      cursor: pointer;
+    }
+
+    .search-suggestions {
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+      border: 2px solid #111;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 2px 2px 0 #111;
+      display: grid;
+      gap: 5px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+
+    .suggestion-btn {
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 9px;
+      border: 1.5px solid #111;
+      border-radius: 6px;
+      background: #f8f8f8;
+      color: #111;
+      font: bold 0.88rem monospace;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+    }
+
+    .suggestion-btn:hover {
+      background: #8d9cf4;
+    }
+
+    .suggestion-sub {
+      font-size: 0.75rem;
+      font-weight: normal;
+      color: #333;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .Quick-chip-small, .quick-chips .chip-btn {
+      min-height: 34px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+    }
+
+    .recent-box {
+      display: grid;
+      gap: 6px;
+    }
+
+    .recent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
       font-weight: bold;
     }
 
-    /* PDF Görüntüleyici Kutusu */
-    .pdf-viewer-wrap {
-      position: relative;
+    .link-btn {
+      border: 0;
+      background: transparent;
+      color: #111;
+      font: bold 0.8rem monospace;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .recent-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .recent-item-btn {
+      min-height: 32px;
+      padding: 4px 9px;
+      border: 1.5px solid #111;
+      border-radius: 6px;
+      background: #fff;
+      color: #111;
+      font: bold 0.8rem monospace;
+      cursor: pointer;
+    }
+
+    .walk-notice {
+      padding: 8px 10px;
+      border: 2px solid #111;
+      border-radius: 7px;
+      background: #e6f9ec;
+      font-weight: bold;
+      font-size: 0.86rem;
+    }
+
+    .route-options {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .route-option-card {
+      border: 2px solid #111;
+      border-radius: 8px;
+      background: #f8f8f8;
+      box-shadow: 2px 2px 0 #111;
+      overflow: hidden;
+    }
+
+    .route-option-card.is-selected {
+      border-width: 2.5px;
+      background: #fff;
+    }
+
+    .route-option-select {
       width: 100%;
-      border: 4px solid black;
-      border-radius: 10px;
+      padding: 10px 11px;
+      border: 0;
+      background: transparent;
+      color: #111;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 5px;
+    }
+
+    .route-option-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .transfer-arrow {
+      font-weight: bold;
+    }
+
+    .route-kind-tag {
+      padding: 2px 6px;
+      border: 1.5px solid #111;
+      border-radius: 4px;
+      font: bold 0.75rem monospace;
+      background: #eaeaea;
+    }
+
+    .route-kind-tag.is-direct { background: #d8f5e0; }
+    .route-kind-tag.is-transfer { background: #fff0c2; }
+
+    .route-total-time {
+      margin-inline-start: auto;
+      padding: 2px 7px;
+      border: 1.5px solid #111;
+      border-radius: 5px;
+      background: #8d9cf4;
+      font: bold 0.86rem monospace;
+    }
+
+    .route-option-stops {
+      font-weight: bold;
+      font-size: 0.88rem;
+    }
+
+    .route-option-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-size: 0.8rem;
+      color: #333;
+    }
+
+    .live-pill {
+      padding: 1px 6px;
+      border: 1.5px solid #111;
+      border-radius: 4px;
+      background: #ffde59;
+      color: #111;
+      font-weight: bold;
+    }
+
+    .journey-steps {
+      border-top: 2px solid #111;
+      padding: 8px 10px 10px;
+      background: #eef1ff;
+      display: grid;
+      gap: 6px;
+    }
+
+    .journey-step {
+      padding: 7px 9px;
+      border: 1.5px solid #111;
+      border-radius: 6px;
+      background: #fff;
+      display: grid;
+      gap: 3px;
+      font-size: 0.84rem;
+    }
+
+    .journey-step-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-weight: bold;
+    }
+
+    .journey-sub {
+      color: #333;
+    }
+
+    .journey-mid-stops summary {
+      cursor: pointer;
+      font-weight: bold;
+      padding: 2px 0;
+    }
+
+    .journey-mid-stops ol {
+      margin: 4px 0 2px;
+      padding-left: 20px;
+      max-height: 130px;
+      overflow-y: auto;
+    }
+
+    .journey-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .journey-links button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: #111;
+      font: bold 0.78rem monospace;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .map-picker-bar {
+      display: flex;
+      gap: 6px;
+    }
+
+    .map-picker-bar .chip-btn {
+      flex: 1 1 0;
+      min-height: 34px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+    }
+
+    #planner-map {
+      height: clamp(220px, 36svh, 330px);
+      background: #e6e4dc;
+    }
+
+    .map-confirm-btn {
+      width: 100%;
+      min-height: 38px;
+      padding: 6px 10px;
+      border: 2px solid #111;
+      border-radius: 6px;
+      background: #ffde59;
+      color: #111;
+      box-shadow: 2px 2px 0 #111;
+      font: bold 0.86rem monospace;
+      cursor: pointer;
+    }
+
+    .ab-map-marker { pointer-events: none; }
+
+    .ab-map-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border: 2px solid #111;
+      border-radius: 7px;
+      box-shadow: 1.5px 1.5px 0 #111;
+      font: 700 0.88rem/1 monospace;
+      color: #111;
+      transform: translate(-50%, -50%);
+    }
+
+    .ab-map-badge.is-a { background: #7be09b; }
+    .ab-map-badge.is-b { background: #ff9494; }
+
+    /* ---------------- 2. DURAKLAR ---------------- */
+    .stop-panel {
+      display: grid;
+      gap: 10px;
+    }
+
+    .stop-commute {
+      display: grid;
+      gap: 9px;
+    }
+
+    .commute-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .commute-mode .commute-button {
+      flex: 1 1 130px;
+    }
+
+    .commute-stops {
+      display: grid;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .commute-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .commute-option span+span {
+      white-space: nowrap;
+      font-size: 0.84rem;
+    }
+
+    .stop-map-box {
+      display: grid;
+      gap: 7px;
+      padding: 8px;
+      border: 2px solid #111;
+      border-radius: 8px;
+      background: #e6e6e6;
+    }
+
+    .stop-map-shell {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 2px solid #111;
+      border-radius: 6px;
+    }
+
+    #stop-map {
+      height: clamp(210px, 34svh, 310px);
+      background: #e6e4dc;
+    }
+
+    .stop-map-crosshair {
+      position: absolute;
+      z-index: 500;
+      inset: 50% auto auto 50%;
+      width: 14px;
+      height: 14px;
+      border: 2px solid #17164c;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 2px #fff;
+      pointer-events: none;
+    }
+
+    #stop-map .selected-stop-label {
+      width: max-content;
+      max-width: min(210px, 60vw);
+      overflow-wrap: anywhere;
+      white-space: normal;
+      font: bold 0.78rem monospace;
+    }
+
+    .stop-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 8px;
+    }
+
+    .stop-controls input,
+    .stop-controls select {
+      width: 100%;
+      min-width: 0;
+      min-height: 40px;
+      padding: 7px 9px;
+      border: 2px solid #111;
+      border-radius: 6px;
+      background: #f8f8f8;
+      color: #111;
+      font: bold 0.92rem monospace;
+    }
+
+    .stop-manual summary {
+      width: fit-content;
+      padding: 4px 0;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .stop-filter-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stop-filter-bar select {
+      flex: 1 1 auto;
+      min-height: 38px;
+      padding: 6px 8px;
+      border: 2px solid #111;
+      border-radius: 6px;
+      background: #f8f8f8;
+      font: bold 0.88rem monospace;
+    }
+
+    .stop-status {
+      margin: 0;
+      color: #222;
+      font-size: 0.85rem;
+      line-height: 1.35;
+    }
+
+    .section-mini-title {
+      margin: 6px 0 0;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #222;
+    }
+
+    .stop-trips {
+      display: grid;
+      gap: 7px;
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+    }
+
+    .stop-trips li {
+      min-width: 0;
+      border: 2px solid #111;
+      border-radius: 8px;
+      padding: 9px 11px;
+      background: #f8f8f8;
+      background: color-mix(in srgb, var(--line-color) 14%, #f8f8f8);
+      box-shadow: 2px 2px 0 #111;
+      overflow-wrap: anywhere;
+    }
+
+    .stop-trip-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 9px;
+    }
+
+    .stop-trip-times {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      margin: 5px 0 0;
+      font-size: 0.85rem;
+      color: #333;
+    }
+
+    .stop-trip-note {
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+      color: #333;
+    }
+
+    .stop-line-badge {
+      display: inline-block;
+      padding: 3px 7px;
+      border: 1.5px solid #111;
+      border-radius: 5px;
+      background: var(--line-color, #d6dafa);
+      color: #111;
+      font: 700 0.88rem/1.15 monospace;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .stop-trip-map {
+      margin-inline-start: auto;
+      padding: 2px 0;
+      border: 0;
+      background: transparent;
+      color: #111;
+      font: 700 0.82rem monospace;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .stop-trip-countdown {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stop-trip-remaining {
+      border-radius: 4px;
+      background: #e1e3ef;
+      padding: 2px 6px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+
+    .stop-trip-stop-count {
+      border: 1px solid #201a2a;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+
+    /* ---------------- 3. HATLAR (HARİTA) ---------------- */
+    .route-tracker {
+      display: grid;
+      gap: 10px;
+    }
+
+    .route-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .route-source-group {
+      display: flex;
+      gap: 6px;
+      flex: 1 1 auto;
+    }
+
+    .route-source-group .commute-button {
+      flex: 1 1 0;
+      min-height: 36px;
+      padding: 5px 8px;
+      font-size: 0.85rem;
+    }
+
+    .route-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .route-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 4px 9px;
+      border: 2px solid #111;
+      border-radius: 6px;
+      background: #f8f8f8;
+      color: #111;
+      box-shadow: 2px 2px 0 #111;
+      font: bold 0.84rem monospace;
+      cursor: pointer;
+    }
+
+    .route-chip[aria-pressed="true"] {
+      background: var(--line-color, #8d9cf4);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #111;
+    }
+
+    .route-chip-count {
+      display: inline-block;
+      min-width: 18px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #111;
+      color: #fff;
+      font-size: 0.72rem;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .route-directions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .route-dir-btn {
+      flex: 1 1 140px;
+      min-height: 35px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    #route-map {
+      height: clamp(250px, 42svh, 390px);
+      background: #e6e4dc;
+    }
+
+    .route-bus-marker {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .route-tag-at {
+      background: #ffde59;
+      border: 1px solid #111;
+    }
+
+    .route-vehicle-stop {
+      margin: 5px 0 0;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .route-inline-btn {
+      margin-inline-start: 0;
+      font-size: inherit;
+    }
+
+    .route-stops-rail {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      border: 2px solid #111;
+      border-radius: 8px;
+      background: #f8f8f8;
+      box-shadow: 2px 2px 0 #111;
+      display: grid;
+      gap: 5px;
+    }
+
+    .route-stop-row {
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      padding: 5px 8px;
+      background: #fff;
+    }
+
+    .route-stop-row.has-bus {
+      border: 2px solid #111;
+      background: #fff9db;
+    }
+
+    .route-stop-row.is-focused {
+      border: 2px solid #202d8e;
+      background: #eef1ff;
+    }
+
+    .route-stop-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .route-stop-focus {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 auto;
+      padding: 2px 0;
+      border: 0;
+      background: transparent;
+      color: #111;
+      font: bold 0.88rem monospace;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .route-stop-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 4px;
+      border: 1.5px solid #111;
+      border-radius: 999px;
+      background: var(--line-color, #e4e8ff);
+      font-size: 0.74rem;
+      flex-shrink: 0;
+    }
+
+    .route-stop-row.has-bus .route-stop-index {
+      background: #ffde59;
+    }
+
+    .route-stop-terminal {
+      padding: 1px 5px;
+      border: 1px solid #111;
+      border-radius: 4px;
+      background: #eaeaea;
+      font-size: 0.72rem;
+    }
+
+    .route-stop-jump {
+      flex-shrink: 0;
+      min-height: 28px;
+      padding: 2px 7px;
+      border: 1.5px solid #111;
+      border-radius: 5px;
+      background: #f0f0f0;
+      color: #111;
+      font: bold 0.76rem monospace;
+      cursor: pointer;
+    }
+
+    .route-stop-buses {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+      padding-left: 28px;
+    }
+
+    .route-bus-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px 2px 5px;
+      border: 1.5px solid #111;
+      border-radius: 5px;
+      background: #e8ecff;
+      color: #111;
+      font: bold 0.78rem monospace;
+      cursor: pointer;
+    }
+
+    .route-bus-flag.is-at-stop {
+      background: #ffde59;
+    }
+
+    /* ---------------- 4. SAATLER (PDF) ---------------- */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1 1 90px;
+      text-align: center;
+    }
+
+    .pdf-list {
+      margin-bottom: 10px;
+    }
+
+    .pdf-item {
+      width: 100%;
+      min-height: 42px;
+      font: bold 0.95rem monospace;
+      background: #f8f8f8;
+      border: 2px solid #111;
+      border-radius: 7px;
+      padding: 8px 10px;
+      color: #111;
+      box-shadow: 2px 2px 0 #111;
+    }
+
+    .bos-mesaj {
+      font: bold 0.92rem monospace;
+      color: #333;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .pdf-viewer-wrap {
+      width: 100%;
+      border: 3px solid #111;
+      border-radius: 8px;
       overflow: hidden;
       background: #fff;
-      margin-bottom: 18px;
-      box-shadow: 3px 3px 0px black;
+      margin-bottom: 10px;
     }
 
     .iframe-placeholder {
       width: 100%;
-      height: 75vh;
-      min-height: 550px;
+      height: 68vh;
+      min-height: 360px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #333;
-      font-size: 1.1em;
-      font-family: monospace;
-      font-weight: bold;
+      font: bold 0.95rem monospace;
       text-align: center;
-      padding: 20px;
-      background-color: #f0f0f0;
+      padding: 16px;
+      background: #f0f0f0;
     }
 
-    .iframe-placeholder a {
-      color: inherit;
+    #pdf-preview {
+      height: 68vh;
+      min-height: 360px;
+      overflow: auto;
+      background: #dedede;
     }
 
-    /* Alt Butonlar */
+    #pdf-preview canvas {
+      display: block;
+      width: max(100%, 520px);
+      height: auto;
+      margin: 0 auto 4px;
+      background: #fff;
+    }
+
     .action-bar {
       display: flex;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
-      justify-content: center;
     }
 
     .action-btn {
-      flex: 1 1 180px;
-      font-family: monospace;
-      font-size: 1.1em;
-      font-weight: bold;
-      padding: 12px 18px;
-      border: 3px solid black;
-      border-radius: 8px;
-      background-color: #8d9cf4;
-      color: black;
+      flex: 1 1 130px;
+      min-height: 40px;
+      font: bold 0.92rem monospace;
+      padding: 8px 12px;
+      border: 2px solid #111;
+      border-radius: 6px;
+      background: #8d9cf4;
+      color: #111;
       text-decoration: none;
       text-align: center;
-      cursor: pointer;
-      box-shadow: 2px 2px 0px black;
-      transition: all 0.15s ease;
+      box-shadow: 2px 2px 0 #111;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
-    .action-btn:hover:not(.disabled) {
-      background-color: #7b8ae0;
-      transform: translate(-1px, -1px);
-    }
-
     .action-btn.disabled {
       opacity: 0.4;
       pointer-events: none;
-      cursor: not-allowed;
-      background-color: #ccc;
+      background: #ccc;
       box-shadow: none;
     }
 
-    /* Mobil Uyumluluk */
+    /* Harita Otobüs İkonu (Tüm Haritalar Ortak) */
+    .live-bus-icon { pointer-events: none; }
+
+    .bus-svg-icon {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .map-bus-pin {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      width: max-content;
+      white-space: nowrap;
+      transform: translate(-14px, -14px);
+      transition: transform 0.12s ease;
+    }
+
+    .map-bus-token {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: 2px solid #111;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 1.5px 1.5px 0 #111;
+    }
+
+    .route-bus-marker:hover .map-bus-pin {
+      transform: translate(-14px, -15px) scale(1.06);
+    }
+
+    .map-bus-pin-label {
+      padding: 1px 5px;
+      border: 1.5px solid #111;
+      border-radius: 4px;
+      background: var(--line-color, #fff);
+      color: #111;
+      box-shadow: 1px 1px 0 #111;
+      font: 700 0.72rem/1.15 monospace;
+    }
+
+    .map-bus-pin.is-estimated .map-bus-token,
+    .map-bus-pin.is-estimated .map-bus-pin-label {
+      border-style: dashed;
+    }
+
     @media (max-width: 600px) {
       .container {
-        padding: 12px 8px;
+        padding: 10px 8px 24px;
       }
 
       .box-container {
-        border-width: 5px;
-        border-radius: 10px;
-        padding: 16px 12px;
+        border-width: 4px;
+        padding: 12px 10px;
       }
 
-      .box-header {
-        font-size: 1.2em;
-        padding: 10px;
+      .deck-tabs {
         border-width: 3px;
-        margin-bottom: 14px;
+        padding: 4px;
+        gap: 4px;
       }
 
-      .tab-btn {
-        font-size: 0.95em;
-        padding: 8px 10px;
-        border-width: 2px;
-        min-width: 80px;
+      .deck-tab {
+        min-height: 36px;
+        font-size: 0.82rem;
+        padding: 5px 2px;
       }
 
-      .pdf-item {
-        font-size: 0.95em;
-        padding: 8px 12px;
-        border-width: 2px;
-      }
-
-      .iframe-placeholder {
-        height: 65vh;
-        min-height: 320px;
-      }
-
-      .action-btn {
-        font-size: 1em;
-        padding: 10px 14px;
-        flex: 1 1 100%;
+      .stop-controls {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -273,55 +1209,321 @@
 
 <body>
   <div class="container">
-    <a href="canakkale.html" class="back-btn">‹ Geri</a>
+    <div class="top-bar">
+      <a href="canakkale.html" class="back-btn">‹ Geri</a>
+      <span class="swipe-hint" aria-hidden="true">⇄ Kaydır</span>
+    </div>
 
-    <div class="box-container">
-      <h3 class="box-header">Otobüs Saatleri</h3>
+    <nav class="deck-tabs" role="tablist" aria-label="Ulaşım bölümleri">
+      <button class="deck-tab" role="tab" type="button" id="tab-rota" data-slide="rota" aria-controls="rota" aria-selected="true">Rota</button>
+      <button class="deck-tab" role="tab" type="button" id="tab-durak" data-slide="durak-seferleri" aria-controls="durak-seferleri" aria-selected="false">Duraklar</button>
+      <button class="deck-tab" role="tab" type="button" id="tab-hat" data-slide="hat-haritasi" aria-controls="hat-haritasi" aria-selected="false">Hatlar</button>
+      <button class="deck-tab" role="tab" type="button" id="tab-saat" data-slide="saatler" aria-controls="saatler" aria-selected="false">Saatler</button>
+    </nav>
 
-      <!-- Tab Butonları (JS ile dinamik doldurulur) -->
+    <!-- 1. SEKME: ROTA (A -> B) -->
+    <section class="box-container deck-slide" id="rota" data-live-endpoint="" role="tabpanel" aria-labelledby="tab-rota">
+      <div class="rota-layout">
+        <div class="ab-card">
+          <div class="ab-fields">
+            <div class="ab-row is-active" id="row-origin">
+              <span class="ab-pin ab-pin-a" aria-hidden="true">A</span>
+              <input id="input-origin" class="ab-input" type="search" placeholder="Nereden?" autocomplete="off" aria-label="Başlangıç">
+              <button id="clear-origin" class="ab-clear" type="button" aria-label="Temizle" hidden>×</button>
+            </div>
+            <div class="ab-row" id="row-dest">
+              <span class="ab-pin ab-pin-b" aria-hidden="true">B</span>
+              <input id="input-dest" class="ab-input" type="search" placeholder="Nereye?" autocomplete="off" aria-label="Varış">
+              <button id="clear-dest" class="ab-clear" type="button" aria-label="Temizle" hidden>×</button>
+            </div>
+          </div>
+          <button id="swap-points" class="ab-swap" type="button" aria-label="Yer değiştir">⇅</button>
+        </div>
+
+        <ul id="search-suggestions" class="search-suggestions" aria-label="Durak önerileri" hidden></ul>
+
+        <div class="quick-chips" id="quick-chips">
+          <button class="chip-btn is-primary" id="btn-my-location" type="button">Konumum</button>
+          <button class="chip-btn" id="btn-my-home" type="button" hidden>Ev</button>
+        </div>
+
+        <p id="location-feedback" class="stop-status" role="status" hidden></p>
+
+        <div id="recent-box" class="recent-box" hidden>
+          <div class="recent-header">
+            <span>Son Rotalar</span>
+            <button id="clear-recents" class="link-btn" type="button">Temizle</button>
+          </div>
+          <ul id="recent-list" class="recent-list"></ul>
+        </div>
+
+        <p id="routes-status" class="stop-status" role="status" hidden></p>
+        <div id="walk-notice" class="walk-notice" hidden></div>
+        <ol id="route-options" class="route-options" aria-label="Önerilen rotalar"></ol>
+
+        <div class="stop-map-box" id="planner-map-panel">
+          <div class="map-picker-bar" role="group" aria-label="Harita seçimi">
+            <button class="chip-btn" type="button" data-pick-slot="origin" aria-pressed="true">Haritadan A</button>
+            <button class="chip-btn" type="button" data-pick-slot="dest" aria-pressed="false">Haritadan B</button>
+          </div>
+          <div class="stop-map-shell">
+            <div id="planner-map" role="region" aria-label="Rota haritası" tabindex="0"></div>
+            <div id="map-crosshair" class="stop-map-crosshair" aria-hidden="true"></div>
+          </div>
+          <button id="map-confirm-center" class="map-confirm-btn" type="button">Ortayı Başlangıç (A) seç</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEKME: DURAKLAR -->
+    <section class="box-container stop-panel deck-slide" id="durak-seferleri" data-live-endpoint="" role="tabpanel" aria-labelledby="tab-durak" hidden>
+      <div class="stop-commute" id="stop-commute" hidden>
+        <div class="commute-actions commute-mode" role="group" aria-label="Yön">
+          <button class="commute-button" type="button" data-commute-mode="go" aria-pressed="true">Okula gidiş</button>
+          <button class="commute-button" type="button" data-commute-mode="return" aria-pressed="false">Okuldan
+            dönüş</button>
+        </div>
+        <div class="commute-actions">
+          <button class="commute-button" id="stop-use-location" type="button">Konumum</button>
+          <button class="commute-button" id="stop-toggle-map" type="button" aria-expanded="false">Harita</button>
+          <button class="commute-button" id="stop-home" type="button">Ev kaydet</button>
+          <button class="commute-button" id="stop-home-clear" type="button" hidden>Evi sil</button>
+          <button class="commute-button" id="stop-home-cancel" type="button" hidden>Vazgeç</button>
+        </div>
+        <p class="stop-status" id="stop-location-status" role="status" hidden></p>
+
+        <div class="stop-map-box" id="stop-map-drawer" hidden>
+          <p class="stop-status" id="stop-map-hint" role="status" hidden></p>
+          <div class="stop-map-shell">
+            <div id="stop-map" role="region" aria-label="Durak haritası"></div>
+            <div class="stop-map-crosshair" aria-hidden="true"></div>
+          </div>
+          <p class="stop-status" id="stop-map-error" role="status" hidden></p>
+          <button class="commute-button" id="stop-map-choose" type="button" disabled>Ortadaki durakları bul</button>
+        </div>
+
+        <p id="commute-status" class="stop-status" role="status" hidden></p>
+        <ul id="commute-stops" class="commute-stops" aria-label="Yakın duraklar" hidden></ul>
+      </div>
+
+      <details class="stop-manual" id="stop-manual">
+        <summary>Durak ara</summary>
+        <div class="stop-controls" style="margin-top:6px">
+          <input type="search" id="stop-search" placeholder="Durak veya hat yaz…" aria-label="Durak ara" autocomplete="off" disabled>
+          <select id="stop-picker" aria-label="Durak seç" disabled><option>Yükleniyor…</option></select>
+        </div>
+      </details>
+
+      <div class="stop-filter-bar" id="stop-route-field" hidden>
+        <select id="stop-route" aria-label="Hat filtresi"><option value="">Tüm hatlar</option></select>
+        <button class="commute-button" id="stop-open-route-map" type="button">Haritada gör →</button>
+      </div>
+
+      <p id="stop-status" class="stop-status" role="status" hidden></p>
+
+      <div id="stop-results" hidden>
+        <section id="stop-live-section" aria-label="Canlı araçlar" hidden>
+          <h3 class="section-mini-title">Canlı</h3>
+          <p class="stop-status" id="stop-live-status" role="status"></p>
+          <ul id="stop-vehicles" class="stop-trips"></ul>
+        </section>
+        <section aria-label="Yaklaşan seferler">
+          <p class="stop-status" id="stop-timetable-status" hidden></p>
+          <ul id="stop-departures" class="stop-trips"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- 3. SEKME: HATLAR (CANLI HARİTA & DURAK DİZİSİ) -->
+    <section class="box-container route-tracker deck-slide" id="hat-haritasi" data-live-endpoint="" role="tabpanel" aria-labelledby="tab-hat" hidden>
+      <div class="route-toolbar">
+        <div class="route-source-group" role="group" aria-label="Veri kaynağı">
+          <button class="commute-button" type="button" data-route-source="live" aria-pressed="true">Canlı</button>
+          <button class="commute-button" type="button" data-route-source="schedule" aria-pressed="false">Tarife</button>
+        </div>
+        <button class="commute-button" id="route-refresh" type="button" style="min-height:36px;padding:5px 10px" hidden>↻</button>
+      </div>
+
+      <div class="route-chips" id="route-chips" role="group" aria-label="Hatlar"></div>
+
+      <div id="route-directions-wrap" hidden>
+        <div class="route-directions" id="route-directions" role="group" aria-label="Yön"></div>
+      </div>
+
+      <div class="stop-map-shell">
+        <div id="route-map" role="region" aria-label="Hat haritası" tabindex="0"></div>
+      </div>
+      <p class="stop-status" id="route-map-error" role="status" hidden></p>
+
+      <section aria-label="Araç konumları">
+        <p class="stop-status" id="route-vehicles-status" role="status"></p>
+        <ul id="route-vehicles" class="stop-trips"></ul>
+      </section>
+
+      <section id="route-stops-section" aria-label="Hat durakları" hidden>
+        <div class="route-directions" id="route-stops-tabs" role="group" aria-label="Durak listesi yönü" hidden></div>
+        <ol id="route-stops-list" class="route-stops-rail"></ol>
+      </section>
+    </section>
+
+    <!-- 4. SEKME: SAATLER (PDF ÇİZELGE) -->
+    <section class="box-container deck-slide" id="saatler" role="tabpanel" aria-labelledby="tab-saat" hidden>
       <div class="tab-bar" id="tab-bar"></div>
 
       <div class="pdf-list">
-        <select class="pdf-item active" id="schedule-select" aria-label="Otobüs hattı" hidden></select>
-        <div class="bos-mesaj" id="schedule-status" role="status">Yükleniyor...</div>
+        <select class="pdf-item" id="schedule-select" aria-label="Otobüs hattı" hidden></select>
+        <div class="bos-mesaj" id="schedule-status" role="status">Yükleniyor…</div>
       </div>
 
-      <!-- PDF Görüntüleyici -->
       <div class="pdf-viewer-wrap">
-        <div class="iframe-placeholder" id="iframe-placeholder">
-          Çizelgeyi açmak için yukarıdan bir hat seçin.
-        </div>
+        <div class="iframe-placeholder" id="iframe-placeholder">Yukarıdan hat seçin.</div>
+        <div id="pdf-preview" role="region" aria-label="PDF çizelgesi" tabindex="0" hidden></div>
       </div>
 
-      <!-- Alt Butonlar -->
       <div class="action-bar">
-        <a id="btn-pdf" class="action-btn disabled" target="_blank" rel="noopener noreferrer">PDF Aç</a>
-        <a id="btn-yeni-sekme" class="action-btn disabled" target="_blank" rel="noopener noreferrer">Yeni Sekmede Aç</a>
-        <a id="btn-belediye" class="action-btn" href="https://ulasim.canakkale.bel.tr/hatlar"
-          target="_blank" rel="noopener noreferrer">Belediye Sitesine Git</a>
+        <a id="btn-pdf" class="action-btn disabled" target="_blank" rel="noopener noreferrer">PDF Aç ↗</a>
+        <a id="btn-yeni-sekme" class="action-btn disabled" target="_blank" rel="noopener noreferrer">Hat Sayfası ↗</a>
       </div>
-    </div>
+    </section>
   </div>
 
   <script>
+    // Sekme & Sola/Sağa Kaydırma Yöneticisi
+    (() => {
+      const SLIDES = ["rota", "durak-seferleri", "hat-haritasi", "saatler"];
+      const tabs = [...document.querySelectorAll(".deck-tab")];
+      const panels = Object.fromEntries(SLIDES.map(id => [id, document.getElementById(id)]));
+      let currentIndex = 0;
+
+      function resolveInitialSlide() {
+        const params = new URLSearchParams(location.search);
+        if (params.get("hat")) return "hat-haritasi";
+        if (params.get("durak")) return "durak-seferleri";
+        const hash = location.hash.replace(/^#/, "");
+        if (hash === "nasil-giderim") return "rota";
+        if (SLIDES.includes(hash)) return hash;
+        try {
+          const saved = sessionStorage.getItem("canakkale-ulasim-sekme");
+          if (SLIDES.includes(saved)) return saved;
+        } catch { /* ignore */ }
+        return "rota";
+      }
+
+      function activateSlide(id, direction = 0, updateHash = true) {
+        const nextIndex = SLIDES.indexOf(id);
+        if (nextIndex < 0) return;
+        const dir = direction || Math.sign(nextIndex - currentIndex);
+        currentIndex = nextIndex;
+
+        for (const tab of tabs) {
+          const selected = tab.dataset.slide === id;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        }
+
+        for (const slideId of SLIDES) {
+          const panel = panels[slideId];
+          const active = slideId === id;
+          panel.hidden = !active;
+          panel.classList.remove("anim-next", "anim-prev");
+          if (active && dir !== 0) {
+            void panel.offsetWidth;
+            panel.classList.add(dir > 0 ? "anim-next" : "anim-prev");
+          }
+        }
+
+        try { sessionStorage.setItem("canakkale-ulasim-sekme", id); } catch { /* ignore */ }
+        if (updateHash) {
+          history.replaceState(null, "", `#${id}`);
+        }
+        window.dispatchEvent(new CustomEvent("canakkale:tab-shown", { detail: { tab: id } }));
+      }
+
+      window.activateTransitTab = id => activateSlide(id, 0, true);
+
+      for (const tab of tabs) {
+        tab.addEventListener("click", () => activateSlide(tab.dataset.slide));
+      }
+
+      document.addEventListener("keydown", event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+        if (document.activeElement?.closest(".leaflet-container, #pdf-preview")) return;
+        if (event.key === "ArrowRight" && currentIndex < SLIDES.length - 1) {
+          activateSlide(SLIDES[currentIndex + 1], 1);
+        } else if (event.key === "ArrowLeft" && currentIndex > 0) {
+          activateSlide(SLIDES[currentIndex - 1], -1);
+        }
+      });
+
+      // Akıllı dokunmatik sola/sağa kaydırma (harita ve PDF kaydırmasını bozmaz)
+      let touchStart = null;
+      document.addEventListener("touchstart", event => {
+        if (event.touches.length !== 1) {
+          touchStart = null;
+          return;
+        }
+        if (event.target.closest(".leaflet-container, #pdf-preview, input, select, textarea")) {
+          touchStart = null;
+          return;
+        }
+        const t = event.touches[0];
+        touchStart = { x: t.clientX, y: t.clientY, time: Date.now() };
+      }, { passive: true });
+
+      document.addEventListener("touchend", event => {
+        if (!touchStart || event.changedTouches.length !== 1) return;
+        const t = event.changedTouches[0];
+        const dx = t.clientX - touchStart.x;
+        const dy = t.clientY - touchStart.y;
+        const elapsed = Date.now() - touchStart.time;
+        touchStart = null;
+        if (elapsed > 650 || Math.abs(dx) < 52 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+        if (dx < 0 && currentIndex < SLIDES.length - 1) {
+          activateSlide(SLIDES[currentIndex + 1], 1);
+        } else if (dx > 0 && currentIndex > 0) {
+          activateSlide(SLIDES[currentIndex - 1], -1);
+        }
+      }, { passive: true });
+
+      window.addEventListener("hashchange", () => {
+        const hash = location.hash.replace(/^#/, "");
+        if (SLIDES.includes(hash) && SLIDES[currentIndex] !== hash) {
+          activateSlide(hash, 0, false);
+        }
+      });
+
+      activateSlide(resolveInitialSlide(), 0, false);
+    })();
+  </script>
+
+  <script>
+    // PDF Saat Çizelgeleri (4. Sekme)
     const MUNICIPAL_ORIGIN = "https://ulasim.canakkale.bel.tr";
     const LABELS = {
       haftaici: "Hafta İçi",
+      cuma: "Cuma",
       haftasonu: "Hafta Sonu",
       arefe: "Arefe",
       bayram: "Bayram",
       diger: "Diğer",
     };
-    const SCHEDULE_DAYS = { haftaici: "hafta_ici", haftasonu: "hafta_sonu" };
+    const SCHEDULE_DAYS = { haftaici: "hafta_ici", haftasonu: "hafta_sonu", cuma: "cuma" };
     const groups = Object.fromEntries(Object.keys(LABELS).map(key => [key, []]));
 
     const tabBar = document.getElementById("tab-bar");
     const select = document.getElementById("schedule-select");
     const status = document.getElementById("schedule-status");
     const placeholder = document.getElementById("iframe-placeholder");
+    const preview = document.getElementById("pdf-preview");
     const pdfLink = document.getElementById("btn-pdf");
     const detailLink = document.getElementById("btn-yeni-sekme");
     let items = [];
+    let pdfModule;
+    let pdfTask;
+    let previewRequest = 0;
+    let schedulesLoaded = false;
 
     function municipalUrl(value) {
       if (typeof value !== "string") return null;
@@ -334,30 +1536,24 @@
     }
 
     function groupSchedules(data) {
-      if (Array.isArray(data.routes)) {
-        for (const route of data.routes) {
-          const url = municipalUrl(route?.url);
-          if (!url || !/^\/hatlar\/[a-z0-9-]+\/?$/.test(url.pathname) || !route.code || !route.name) continue;
-          const label = `${route.code} · ${route.name}`;
-          const days = Array.isArray(route.days)
-            ? Object.keys(SCHEDULE_DAYS).filter(day => route.days.includes(day))
-            : [];
-          if (!days.length) groups.diger.push({ label, url });
-          for (const day of days) {
-            const path = url.pathname.replace(/\/$/, "");
-            const pdf = new URL(`${path}/cizelge?gun=${SCHEDULE_DAYS[day]}`, url.origin);
-            groups[day].push({ label, url, pdf });
-          }
-        }
-        return;
-      }
-
-      for (const day of Object.keys(groups)) {
-        if (!Array.isArray(data[day])) continue;
-        for (const entry of data[day]) {
-          const url = municipalUrl(entry?.url);
-          if (!url || !url.pathname.toLowerCase().endsWith(".pdf")) continue;
-          groups[day].push({ label: entry.label || "Sefer saatleri", url, pdf: url });
+      if (!Array.isArray(data.routes)) return;
+      for (const route of data.routes) {
+        const url = municipalUrl(route?.url);
+        if (!url || !/^\/hatlar\/[a-z0-9-]+\/?$/.test(url.pathname) || !route.code || !route.name) continue;
+        const label = `${route.code} · ${route.name}`;
+        const days = Array.isArray(route.days)
+          ? Object.keys(SCHEDULE_DAYS).filter(day => route.days.includes(day))
+          : [];
+        if (!days.length) groups.diger.push({ label, url });
+        for (const day of days) {
+          const path = url.pathname.replace(/\/$/, "");
+          const pdf = new URL(`${path}/cizelge?gun=${SCHEDULE_DAYS[day]}`, url.origin);
+          const version = route.pdfPreviews?.[day];
+          const slug = path.split("/").at(-1);
+          const localPdf = typeof version === "string" && /^[a-f0-9]{16}$/.test(version)
+            ? `../data/otobus-pdf/${slug}-${day}.pdf?v=${version}`
+            : null;
+          groups[day].push({ label, url, pdf, localPdf });
         }
       }
     }
@@ -368,18 +1564,68 @@
       else link.removeAttribute("href");
     }
 
-    function showSchedule() {
-      const selected = items[select.selectedIndex];
-      if (!selected) return;
-      setLink(pdfLink, selected.pdf);
-      setLink(detailLink, selected.url);
+    function showScheduleLink(selected) {
       const link = document.createElement("a");
       link.href = (selected.pdf || selected.url).href;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      const action = selected.pdf ? "Çizelgeyi aç" : "Güzergâhı aç";
-      link.textContent = `${selected.label} — ${action}`;
+      link.textContent = `${selected.label} ↗`;
       placeholder.replaceChildren(link);
+    }
+
+    async function showPdf(selected, request) {
+      placeholder.textContent = "Yükleniyor…";
+      try {
+        pdfModule ??= import("../vendor/pdfjs/pdf.min.mjs");
+        const pdfjs = await pdfModule;
+        if (request !== previewRequest) return;
+        pdfjs.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.mjs", location.href).href;
+        pdfTask = pdfjs.getDocument({ url: selected.localPdf, isEvalSupported: false });
+        const pdf = await pdfTask.promise;
+        const width = Math.max(520, preview.parentElement.clientWidth || 520);
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+          const page = await pdf.getPage(pageNumber);
+          if (request !== previewRequest) return;
+          const scale = width / page.getViewport({ scale: 1 }).width;
+          const viewport = page.getViewport({ scale });
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.floor(viewport.width * pixelRatio);
+          canvas.height = Math.floor(viewport.height * pixelRatio);
+          canvas.setAttribute("role", "img");
+          canvas.setAttribute("aria-label", `${selected.label}, sayfa ${pageNumber}`);
+          await page.render({ canvas, viewport, transform: [pixelRatio, 0, 0, pixelRatio, 0, 0] }).promise;
+          if (request !== previewRequest) return;
+          preview.append(canvas);
+          preview.hidden = false;
+          placeholder.hidden = true;
+        }
+      } catch {
+        if (request !== previewRequest) return;
+        preview.hidden = true;
+        placeholder.hidden = false;
+        showScheduleLink(selected);
+      }
+    }
+
+    function showSchedule() {
+      const selected = items[select.selectedIndex];
+      if (!selected) return;
+      const request = ++previewRequest;
+      if (pdfTask) {
+        pdfTask.destroy().catch(() => { });
+        pdfTask = null;
+      }
+      preview.replaceChildren();
+      preview.scrollTop = 0;
+      preview.scrollLeft = 0;
+      preview.hidden = true;
+      placeholder.hidden = false;
+      setLink(pdfLink, selected.pdf);
+      setLink(detailLink, selected.url);
+      if (selected.localPdf) showPdf(selected, request);
+      else showScheduleLink(selected);
     }
 
     function selectCategory(category) {
@@ -388,48 +1634,56 @@
         tab.classList.toggle("active", active);
         tab.setAttribute("aria-pressed", String(active));
       }
-
       items = groups[category];
-      select.replaceChildren(...items.map(item => new Option(item.label)));
-      select.hidden = false;
-      status.hidden = true;
+      select.replaceChildren(...items.map((item, i) => new Option(item.label, String(i))));
+      select.hidden = !items.length;
+      status.hidden = Boolean(items.length);
       showSchedule();
     }
 
     function renderTabs() {
-      const available = Object.keys(groups).filter(key => groups[key].length);
-      if (!available.length) {
-        status.textContent = "Sefer çizelgelerine belediye sitesinden ulaşabilirsiniz.";
+      const categories = Object.keys(LABELS).filter(key => groups[key].length);
+      if (!categories.length) {
+        status.textContent = "Çizelge bulunamadı.";
         return;
       }
-
-      for (const category of available) {
-        const tab = document.createElement("button");
-        tab.type = "button";
-        tab.className = "tab-btn";
-        tab.dataset.category = category;
-        tab.textContent = LABELS[category];
-        tab.addEventListener("click", () => selectCategory(category));
-        tabBar.append(tab);
+      for (const key of categories) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "tab-btn";
+        button.dataset.category = key;
+        button.textContent = LABELS[key];
+        button.addEventListener("click", () => selectCategory(key));
+        tabBar.append(button);
       }
-      selectCategory(available[0]);
+      const day = new Date().getDay();
+      const preferred = day === 0 || day === 6 ? "haftasonu" : day === 5 && groups.cuma.length ? "cuma" : "haftaici";
+      selectCategory(groups[preferred].length ? preferred : categories[0]);
     }
 
     select.addEventListener("change", showSchedule);
 
-    async function loadData() {
+    async function loadSchedules() {
+      if (schedulesLoaded) return;
+      schedulesLoaded = true;
       try {
         const response = await fetch("../data/links.json", { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         groupSchedules(await response.json());
         renderTabs();
       } catch {
-        status.textContent = "Çizelgeler yüklenemedi. Sefer saatlerine belediye sitesinden ulaşabilirsiniz.";
+        status.textContent = "Çizelgeler yüklenemedi.";
       }
     }
 
-    loadData();
+    if (!document.getElementById("saatler").hidden) loadSchedules();
+    window.addEventListener("canakkale:tab-shown", event => {
+      if (event.detail?.tab === "saatler") loadSchedules();
+    });
   </script>
+  <script type="module" src="nasil-giderim-ui.mjs"></script>
+  <script type="module" src="durak-seferleri.mjs"></script>
+  <script type="module" src="hat-haritasi.mjs"></script>
 </body>
 
 </html>
