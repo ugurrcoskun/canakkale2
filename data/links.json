@@ -55,7 +55,7 @@
       "url": "https://ulasim.canakkale.bel.tr/hatlar/c3-ekspres",
       "pdfPreviews": {
         "haftaici": "6c7d87ac708ba993",
-        "haftasonu": "cdd240ff550b7602"
+        "haftasonu": "16fd5973b8ea24a0"
       }
     },
     {
@@ -70,7 +70,7 @@
       "url": "https://ulasim.canakkale.bel.tr/hatlar/c4-ekspres",
       "pdfPreviews": {
         "haftaici": "34b4576c378ff7e7",
-        "haftasonu": "991a4df56061c952",
+        "haftasonu": "ac538c82a034a9fb",
         "cuma": "86ace3e8ba812152"
       }
     },
@@ -124,7 +124,7 @@
       ],
       "url": "https://ulasim.canakkale.bel.tr/hatlar/c9",
       "pdfPreviews": {
-        "haftaici": "0d6f1b08549a11dc",
+        "haftaici": "2d42adeb04e59b2e",
         "haftasonu": "06a18549e5fdb2f6"
       }
     },
@@ -151,7 +151,7 @@
       "url": "https://ulasim.canakkale.bel.tr/hatlar/c960",
       "pdfPreviews": {
         "haftaici": "67f1c0686070af11",
-        "haftasonu": "d5aecccaa0fb57be"
+        "haftasonu": "f958e3d8f9f917fe"
       }
     },
     {
@@ -202,14 +202,12 @@
       "stops": "İskele · Cuma Pazarı · Atatürk Cad. · Kepez · Dardanos Yerleşkesi",
       "days": [
         "haftaici",
-        "haftasonu",
-        "cuma"
+        "haftasonu"
       ],
       "url": "https://ulasim.canakkale.bel.tr/hatlar/c11k-ekspres",
       "pdfPreviews": {
-        "haftaici": "a5c4ec0638904c74",
-        "haftasonu": "60d9e6a9c5683aed",
-        "cuma": "8a6a81a92a794a1c"
+        "haftaici": "52ec430632b43c55",
+        "haftasonu": "adb3dc2d52e27ed5"
       }
     },
     {
@@ -236,7 +234,7 @@
       ],
       "url": "https://ulasim.canakkale.bel.tr/hatlar/c11c",
       "pdfPreviews": {
-        "haftaici": "cefc3173a5127f82",
+        "haftaici": "0fa1b3474463aef3",
         "haftasonu": "90673db9167560be"
       }
     },
