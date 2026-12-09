@@ -64,14 +64,12 @@
       "stops": "Şehitler Camii · Eğitim Fakültesi · İskele · Cuma Pazarı · Atatürk Cad. · Terzioğlu Kampüs",
       "days": [
         "haftaici",
-        "haftasonu",
-        "cuma"
+        "haftasonu"
       ],
       "url": "https://ulasim.canakkale.bel.tr/hatlar/c4-ekspres",
       "pdfPreviews": {
-        "haftaici": "34b4576c378ff7e7",
-        "haftasonu": "ac538c82a034a9fb",
-        "cuma": "86ace3e8ba812152"
+        "haftaici": "9ff386a8aa0413c0",
+        "haftasonu": "ac538c82a034a9fb"
       }
     },
     {
@@ -96,8 +94,8 @@
       ],
       "url": "https://ulasim.canakkale.bel.tr/hatlar/c7",
       "pdfPreviews": {
-        "haftaici": "c981959fc682247b",
-        "haftasonu": "00b0d5698193751c"
+        "haftaici": "77cbe6cef26582cf",
+        "haftasonu": "c6d34d035ea8bd38"
       }
     },
     {
@@ -137,7 +135,7 @@
       ],
       "url": "https://ulasim.canakkale.bel.tr/hatlar/c10",
       "pdfPreviews": {
-        "haftaici": "5a9a87e17ec4c97d"
+        "haftaici": "ad5e2cf399161262"
       }
     },
     {
@@ -186,14 +184,12 @@
       "stops": "Eski SSK · Ahmet Piriştina Cad. · Barışkent · Eğitim Fakültesi · İskele · Cuma Pazarı · Atatürk Cad. · Kepez 144 TOKİ · Dardanos Yerleşkesi",
       "days": [
         "haftaici",
-        "haftasonu",
-        "cuma"
+        "haftasonu"
       ],
       "url": "https://ulasim.canakkale.bel.tr/hatlar/c11k",
       "pdfPreviews": {
-        "haftaici": "eb8d5830e9bc73a8",
-        "haftasonu": "6899f73d6bdfa691",
-        "cuma": "d4272b9d44333d44"
+        "haftaici": "d7decea2ffc1b657",
+        "haftasonu": "6899f73d6bdfa691"
       }
     },
     {
@@ -234,7 +230,7 @@
       ],
       "url": "https://ulasim.canakkale.bel.tr/hatlar/c11c",
       "pdfPreviews": {
-        "haftaici": "0fa1b3474463aef3",
+        "haftaici": "9db5c8b550366f3e",
         "haftasonu": "90673db9167560be"
       }
     },
